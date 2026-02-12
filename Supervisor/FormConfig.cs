@@ -24,8 +24,11 @@ namespace Supervisor
         private const string PlaceholderNetworkId = "ID";
         private const string PlaceholderNodeIdentifier = "Text";
         private const int NodeIdentifierTamanhoMaximo = 20;
+        private const int TimeoutApiPadraoMs = 3500;
+        private const int TentativasComandoApi = 2;
         private SerialPort portaSerial;
         private readonly Dictionary<string, string> portaMapeada = new Dictionary<string, string>();
+        private readonly object serialSync = new object();
         private System.Windows.Forms.Timer monitoramentoTimer;
         private System.Windows.Forms.Timer atualizacaoAutomaticaTimer;
         private byte proximoFrameId = 1;
@@ -291,13 +294,16 @@ namespace Supervisor
             AdicionarDiagnostico("Lendo SH/SL/AP...");
             try
             {
-                string respostaSH = EnviarComandoAT("SH");
-                string respostaSL = EnviarComandoAT("SL");
-                string respostaAP = EnviarComandoAT("AP");
+                using (SuspenderAtualizacaoAutomatica())
+                {
+                    string respostaSH = EnviarComandoAT("SH");
+                    string respostaSL = EnviarComandoAT("SL");
+                    string respostaAP = EnviarComandoAT("AP");
 
-                EndAlto.Text = RespostaComDadoValida(respostaSH) ? respostaSH : "N/A";
-                EndBaixo.Text = RespostaComDadoValida(respostaSL) ? respostaSL : "N/A";
-                APIMode.Text = $"AP: {(RespostaComDadoValida(respostaAP) ? respostaAP : "N/A")}";
+                    EndAlto.Text = RespostaComDadoValida(respostaSH) ? respostaSH : "N/A";
+                    EndBaixo.Text = RespostaComDadoValida(respostaSL) ? respostaSL : "N/A";
+                    APIMode.Text = $"AP: {(RespostaComDadoValida(respostaAP) ? respostaAP : "N/A")}";
+                }
             }
             catch
             {
@@ -311,11 +317,14 @@ namespace Supervisor
             AdicionarDiagnostico("Lendo ID/NI...");
             try
             {
-                string networkIdAtual = EnviarComandoAT("ID");
-                string nodeIdentifierAtual = EnviarComandoAT("NI");
+                using (SuspenderAtualizacaoAutomatica())
+                {
+                    string networkIdAtual = EnviarComandoAT("ID");
+                    string nodeIdentifierAtual = EnviarComandoAT("NI");
 
-                RedeZB.Text = RespostaComDadoValida(networkIdAtual) ? networkIdAtual.PadLeft(4, '0') : "N/A";
-                NodeIdentifierAtual.Text = RespostaComDadoValida(nodeIdentifierAtual) ? nodeIdentifierAtual : "N/A";
+                    RedeZB.Text = RespostaComDadoValida(networkIdAtual) ? networkIdAtual.PadLeft(4, '0') : "N/A";
+                    NodeIdentifierAtual.Text = RespostaComDadoValida(nodeIdentifierAtual) ? nodeIdentifierAtual : "N/A";
+                }
             }
             catch
             {
@@ -341,22 +350,25 @@ namespace Supervisor
 
             try
             {
-                byte[] idBytes = { (byte)(networkId >> 8), (byte)(networkId & 0xFF) };
-                string respostaSet = EnviarComandoAT("ID", idBytes);
-                if (!RespostaComunicacaoOk(respostaSet))
+                using (SuspenderAtualizacaoAutomatica())
                 {
-                    throw new InvalidOperationException("Falha ao enviar o comando ID.");
-                }
+                    byte[] idBytes = { (byte)(networkId >> 8), (byte)(networkId & 0xFF) };
+                    string respostaSet = EnviarComandoAT("ID", idBytes);
+                    if (!RespostaComunicacaoOk(respostaSet))
+                    {
+                        throw new InvalidOperationException($"Falha ao enviar o comando ID (retorno: {respostaSet}).");
+                    }
 
-                string respostaWrite = EnviarComandoAT("WR");
-                if (!RespostaComunicacaoOk(respostaWrite))
-                {
-                    throw new InvalidOperationException("Falha ao persistir configuracao no DataCall.");
-                }
+                    string respostaWrite = EnviarComandoAT("WR");
+                    if (!RespostaComunicacaoOk(respostaWrite))
+                    {
+                        throw new InvalidOperationException($"Falha ao persistir configuracao no DataCall (retorno: {respostaWrite}).");
+                    }
 
-                string networkIdAtual = EnviarComandoAT("ID");
-                RedeZB.Text = RespostaComDadoValida(networkIdAtual) ? networkIdAtual.PadLeft(4, '0') : "N/A";
-                AdicionarDiagnostico($"Network ID configurado para {RedeZB.Text}.");
+                    string networkIdAtual = EnviarComandoAT("ID");
+                    RedeZB.Text = RespostaComDadoValida(networkIdAtual) ? networkIdAtual.PadLeft(4, '0') : "N/A";
+                    AdicionarDiagnostico($"Network ID configurado para {RedeZB.Text}.");
+                }
             }
             catch (Exception ex)
             {
@@ -388,22 +400,25 @@ namespace Supervisor
 
             try
             {
-                byte[] niBytes = Encoding.ASCII.GetBytes(nodeIdentifier);
-                string respostaSet = EnviarComandoAT("NI", niBytes);
-                if (!RespostaComunicacaoOk(respostaSet))
+                using (SuspenderAtualizacaoAutomatica())
                 {
-                    throw new InvalidOperationException("Falha ao enviar o comando NI.");
-                }
+                    byte[] niBytes = Encoding.ASCII.GetBytes(nodeIdentifier);
+                    string respostaSet = EnviarComandoAT("NI", niBytes);
+                    if (!RespostaComunicacaoOk(respostaSet))
+                    {
+                        throw new InvalidOperationException($"Falha ao enviar o comando NI (retorno: {respostaSet}).");
+                    }
 
-                string respostaWrite = EnviarComandoAT("WR");
-                if (!RespostaComunicacaoOk(respostaWrite))
-                {
-                    throw new InvalidOperationException("Falha ao persistir configuracao no DataCall.");
-                }
+                    string respostaWrite = EnviarComandoAT("WR");
+                    if (!RespostaComunicacaoOk(respostaWrite))
+                    {
+                        throw new InvalidOperationException($"Falha ao persistir configuracao no DataCall (retorno: {respostaWrite}).");
+                    }
 
-                string nodeIdentifierAtual = EnviarComandoAT("NI");
-                NodeIdentifierAtual.Text = RespostaComDadoValida(nodeIdentifierAtual) ? nodeIdentifierAtual : "N/A";
-                AdicionarDiagnostico($"Node Identifier configurado para {NodeIdentifierAtual.Text}.");
+                    string nodeIdentifierAtual = EnviarComandoAT("NI");
+                    NodeIdentifierAtual.Text = RespostaComDadoValida(nodeIdentifierAtual) ? nodeIdentifierAtual : "N/A";
+                    AdicionarDiagnostico($"Node Identifier configurado para {NodeIdentifierAtual.Text}.");
+                }
             }
             catch (Exception ex)
             {
@@ -549,50 +564,53 @@ namespace Supervisor
 
         private string EnviarComandoAT(string comando, byte[] parametros)
         {
-            if (portaSerial == null || !portaSerial.IsOpen)
+            lock (serialSync)
             {
-                throw new InvalidOperationException("Porta serial nao esta aberta.");
-            }
+                if (portaSerial == null || !portaSerial.IsOpen)
+                {
+                    throw new InvalidOperationException("Porta serial nao esta aberta.");
+                }
 
-            if (modoAtual == ModoComunicacao.AtTexto)
-            {
-                return EnviarComandoATTexto(comando, parametros);
-            }
+                if (modoAtual == ModoComunicacao.AtTexto)
+                {
+                    return EnviarComandoATTexto(comando, parametros);
+                }
 
-            if (modoAtual == ModoComunicacao.ApiModo2)
-            {
-                return EnviarComandoATApi(comando, parametros, usarEscape: true, timeoutMs: 2500);
-            }
+                if (modoAtual == ModoComunicacao.ApiModo2)
+                {
+                    return EnviarComandoATApi(comando, parametros, usarEscape: true, timeoutMs: TimeoutApiPadraoMs);
+                }
 
-            if (modoAtual == ModoComunicacao.ApiModo1)
-            {
-                return EnviarComandoATApi(comando, parametros, usarEscape: false, timeoutMs: 2500);
-            }
+                if (modoAtual == ModoComunicacao.ApiModo1)
+                {
+                    return EnviarComandoATApi(comando, parametros, usarEscape: false, timeoutMs: TimeoutApiPadraoMs);
+                }
 
-            // Fallback quando ainda nao detectado: API2 -> API1 -> AT texto
-            string resposta = EnviarComandoATApi(comando, parametros, usarEscape: true, timeoutMs: 2500);
-            if (RespostaComunicacaoOk(resposta))
-            {
-                modoAtual = ModoComunicacao.ApiModo2;
+                // Fallback quando ainda nao detectado: API2 -> API1 -> AT texto
+                string resposta = EnviarComandoATApi(comando, parametros, usarEscape: true, timeoutMs: TimeoutApiPadraoMs);
+                if (RespostaComunicacaoOk(resposta))
+                {
+                    modoAtual = ModoComunicacao.ApiModo2;
+                    return resposta;
+                }
+
+                resposta = EnviarComandoATApi(comando, parametros, usarEscape: false, timeoutMs: TimeoutApiPadraoMs);
+                if (RespostaComunicacaoOk(resposta))
+                {
+                    modoAtual = ModoComunicacao.ApiModo1;
+                    return resposta;
+                }
+
+                resposta = EnviarComandoATTexto(comando, parametros);
+                if (RespostaComunicacaoOk(resposta))
+                {
+                    modoAtual = ModoComunicacao.AtTexto;
+                    AtualizarModoNaTela();
+                }
+
+                AdicionarDiagnostico($"[{modoAtual}] AT{comando} -> {resposta}");
                 return resposta;
             }
-
-            resposta = EnviarComandoATApi(comando, parametros, usarEscape: false, timeoutMs: 2500);
-            if (RespostaComunicacaoOk(resposta))
-            {
-                modoAtual = ModoComunicacao.ApiModo1;
-                return resposta;
-            }
-
-            resposta = EnviarComandoATTexto(comando, parametros);
-            if (RespostaComunicacaoOk(resposta))
-            {
-                modoAtual = ModoComunicacao.AtTexto;
-                AtualizarModoNaTela();
-            }
-
-            AdicionarDiagnostico($"[{modoAtual}] AT{comando} -> {resposta}");
-            return resposta;
         }
 
         private ModoComunicacao DetectarModoComunicacao()
@@ -624,16 +642,42 @@ namespace Supervisor
 
         private string EnviarComandoATApi(string comando, byte[] parametros, bool usarEscape, int timeoutMs)
         {
-            byte frameId = ObterFrameId();
-            byte[] frame = MontarFrameAT(comando, frameId, parametros, usarEscape);
+            string resposta = "N/A";
+            for (int tentativa = 1; tentativa <= TentativasComandoApi; tentativa++)
+            {
+                byte frameId = ObterFrameId();
+                byte[] frame = MontarFrameAT(comando, frameId, parametros, usarEscape);
 
-            portaSerial.DiscardInBuffer();
-            portaSerial.Write(frame, 0, frame.Length);
-            AdicionarDiagnostico($"TX API{(usarEscape ? "2" : "1")} AT{comando} [{BitConverter.ToString(frame)}]");
+                portaSerial.DiscardInBuffer();
+                portaSerial.Write(frame, 0, frame.Length);
+                AdicionarDiagnostico($"TX API{(usarEscape ? "2" : "1")} AT{comando} tentativa {tentativa}/{TentativasComandoApi} [{BitConverter.ToString(frame)}]");
 
-            string resposta = LerRespostaAT(comando, frameId, TimeSpan.FromMilliseconds(timeoutMs), usarEscape);
-            AdicionarDiagnostico($"RX API{(usarEscape ? "2" : "1")} AT{comando} -> {resposta}");
+                resposta = LerRespostaAT(comando, frameId, TimeSpan.FromMilliseconds(timeoutMs), usarEscape);
+                AdicionarDiagnostico($"RX API{(usarEscape ? "2" : "1")} AT{comando} tentativa {tentativa}/{TentativasComandoApi} -> {resposta}");
+                if (RespostaComunicacaoOk(resposta))
+                {
+                    return resposta;
+                }
+            }
+
             return resposta;
+        }
+
+        private IDisposable SuspenderAtualizacaoAutomatica()
+        {
+            bool estavaAtivo = atualizacaoAutomaticaTimer != null && atualizacaoAutomaticaTimer.Enabled;
+            if (estavaAtivo)
+            {
+                atualizacaoAutomaticaTimer.Stop();
+            }
+
+            return new AutoReativacaoTimer(() =>
+            {
+                if (estavaAtivo && ConexaoAtiva())
+                {
+                    atualizacaoAutomaticaTimer?.Start();
+                }
+            });
         }
 
         private string EnviarComandoATTexto(string comando, byte[] parametros)
@@ -1035,6 +1079,28 @@ namespace Supervisor
             return resposta
                 .Replace("\r", "\\r")
                 .Replace("\n", "\\n");
+        }
+
+        private sealed class AutoReativacaoTimer : IDisposable
+        {
+            private readonly Action aoLiberar;
+            private bool descartado;
+
+            public AutoReativacaoTimer(Action aoLiberar)
+            {
+                this.aoLiberar = aoLiberar;
+            }
+
+            public void Dispose()
+            {
+                if (descartado)
+                {
+                    return;
+                }
+
+                descartado = true;
+                aoLiberar?.Invoke();
+            }
         }
     }
 }
