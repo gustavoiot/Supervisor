@@ -26,11 +26,15 @@ namespace Supervisor
         private const string PlaceholderNodeIdentifier = "Text";
         private const int NodeIdentifierTamanhoMaximo = 20;
         private const int TimeoutApiPadraoMs = 3500;
+        private const int TimeoutApiConfiguracaoMs = 5500;
         private const int TimeoutConexaoMs = 4500;
         private const int TentativasComandoApi = 2;
+        private const int TentativasComandoApiConfiguracao = 3;
         private SerialPort portaSerial;
         private readonly Dictionary<string, string> portaMapeada = new Dictionary<string, string>();
         private readonly object serialSync = new object();
+        private readonly AsyncLocal<CancellationToken> tokenOperacaoSerial = new AsyncLocal<CancellationToken>();
+        private CancellationTokenSource operacoesSeriaisCts = new CancellationTokenSource();
         private System.Windows.Forms.Timer monitoramentoTimer;
         private System.Windows.Forms.Timer atualizacaoAutomaticaTimer;
         private bool atualizacaoAutomaticaEmExecucao;
@@ -235,6 +239,7 @@ namespace Supervisor
 
         private void DesconectarDataCall()
         {
+            CancelarOperacoesSeriaisPendentes();
             if (monitoramentoTimer != null)
             {
                 monitoramentoTimer.Stop();
@@ -308,7 +313,8 @@ namespace Supervisor
         {
             return resposta != null
                 && !resposta.Equals("N/A", StringComparison.OrdinalIgnoreCase)
-                && !resposta.StartsWith("Erro", StringComparison.OrdinalIgnoreCase);
+                && !resposta.StartsWith("Erro", StringComparison.OrdinalIgnoreCase)
+                && !resposta.StartsWith("Cancelado", StringComparison.OrdinalIgnoreCase);
         }
 
         private static bool RespostaComDadoValida(string resposta)
@@ -397,21 +403,27 @@ namespace Supervisor
                         using (SuspenderAtualizacaoAutomatica())
                         {
                             byte[] idBytes = { (byte)(networkId >> 8), (byte)(networkId & 0xFF) };
-                            string respostaSet = EnviarComandoAT("ID", idBytes);
+                            string respostaSet = EnviarComandoAT("ID", idBytes, TimeoutApiConfiguracaoMs, TentativasComandoApiConfiguracao);
                             if (!RespostaComunicacaoOk(respostaSet))
                             {
-                                throw new InvalidOperationException($"Falha ao enviar o comando ID (retorno: {respostaSet}).");
+                                string leituraPosFalha = EnviarComandoAT("ID", null, TimeoutApiConfiguracaoMs, TentativasComandoApiConfiguracao);
+                                if (!NetworkIdCorresponde(leituraPosFalha, networkId))
+                                {
+                                    throw new InvalidOperationException($"Falha ao enviar o comando ID (retorno: {respostaSet}, leitura apos falha: {leituraPosFalha}).");
+                                }
+
+                                AdicionarDiagnostico("ATID retornou falha, mas o valor foi aplicado no modulo apos nova leitura.");
                             }
 
-                            string respostaWrite = EnviarComandoAT("WR");
+                            string respostaWrite = EnviarComandoAT("WR", null, TimeoutApiConfiguracaoMs, TentativasComandoApiConfiguracao);
                             if (!RespostaComunicacaoOk(respostaWrite))
                             {
                                 throw new InvalidOperationException($"Falha ao persistir configuracao no DataCall (retorno: {respostaWrite}).");
                             }
 
-                            return EnviarComandoAT("ID");
+                            return EnviarComandoAT("ID", null, TimeoutApiConfiguracaoMs, TentativasComandoApiConfiguracao);
                         }
-                    }, TimeoutApiPadraoMs * 2, "Timeout ao configurar o Network ID.");
+                    }, TimeoutApiConfiguracaoMs * 4, "Timeout ao configurar o Network ID.");
 
                     RedeZB.Text = RespostaComDadoValida(networkIdAtual) ? networkIdAtual.PadLeft(4, '0') : "N/A";
                     AdicionarDiagnostico($"Network ID configurado para {RedeZB.Text}.");
@@ -454,21 +466,21 @@ namespace Supervisor
                         using (SuspenderAtualizacaoAutomatica())
                         {
                             byte[] niBytes = Encoding.ASCII.GetBytes(nodeIdentifier);
-                            string respostaSet = EnviarComandoAT("NI", niBytes);
+                            string respostaSet = EnviarComandoAT("NI", niBytes, TimeoutApiConfiguracaoMs, TentativasComandoApiConfiguracao);
                             if (!RespostaComunicacaoOk(respostaSet))
                             {
                                 throw new InvalidOperationException($"Falha ao enviar o comando NI (retorno: {respostaSet}).");
                             }
 
-                            string respostaWrite = EnviarComandoAT("WR");
+                            string respostaWrite = EnviarComandoAT("WR", null, TimeoutApiConfiguracaoMs, TentativasComandoApiConfiguracao);
                             if (!RespostaComunicacaoOk(respostaWrite))
                             {
                                 throw new InvalidOperationException($"Falha ao persistir configuracao no DataCall (retorno: {respostaWrite}).");
                             }
 
-                            return EnviarComandoAT("NI");
+                            return EnviarComandoAT("NI", null, TimeoutApiConfiguracaoMs, TentativasComandoApiConfiguracao);
                         }
-                    }, TimeoutApiPadraoMs * 2, "Timeout ao configurar Node Identifier.");
+                    }, TimeoutApiConfiguracaoMs * 4, "Timeout ao configurar Node Identifier.");
 
                     NodeIdentifierAtual.Text = RespostaComDadoValida(nodeIdentifierAtual) ? nodeIdentifierAtual : "N/A";
                     AdicionarDiagnostico($"Node Identifier configurado para {NodeIdentifierAtual.Text}.");
@@ -618,6 +630,11 @@ namespace Supervisor
 
         private string EnviarComandoAT(string comando, byte[] parametros)
         {
+            return EnviarComandoAT(comando, parametros, TimeoutApiPadraoMs, TentativasComandoApi);
+        }
+
+        private string EnviarComandoAT(string comando, byte[] parametros, int timeoutMs, int tentativas)
+        {
             lock (serialSync)
             {
                 if (portaSerial == null || !portaSerial.IsOpen)
@@ -632,23 +649,23 @@ namespace Supervisor
 
                 if (modoAtual == ModoComunicacao.ApiModo2)
                 {
-                    return EnviarComandoATApi(comando, parametros, usarEscape: true, timeoutMs: TimeoutApiPadraoMs);
+                    return EnviarComandoATApi(comando, parametros, usarEscape: true, timeoutMs: timeoutMs, tentativas: tentativas);
                 }
 
                 if (modoAtual == ModoComunicacao.ApiModo1)
                 {
-                    return EnviarComandoATApi(comando, parametros, usarEscape: false, timeoutMs: TimeoutApiPadraoMs);
+                    return EnviarComandoATApi(comando, parametros, usarEscape: false, timeoutMs: timeoutMs, tentativas: tentativas);
                 }
 
                 // Fallback quando ainda nao detectado: API2 -> API1 -> AT texto
-                string resposta = EnviarComandoATApi(comando, parametros, usarEscape: true, timeoutMs: TimeoutApiPadraoMs);
+                string resposta = EnviarComandoATApi(comando, parametros, usarEscape: true, timeoutMs: timeoutMs, tentativas: tentativas);
                 if (RespostaComunicacaoOk(resposta))
                 {
                     modoAtual = ModoComunicacao.ApiModo2;
                     return resposta;
                 }
 
-                resposta = EnviarComandoATApi(comando, parametros, usarEscape: false, timeoutMs: TimeoutApiPadraoMs);
+                resposta = EnviarComandoATApi(comando, parametros, usarEscape: false, timeoutMs: timeoutMs, tentativas: tentativas);
                 if (RespostaComunicacaoOk(resposta))
                 {
                     modoAtual = ModoComunicacao.ApiModo1;
@@ -670,14 +687,14 @@ namespace Supervisor
         private ModoComunicacao DetectarModoComunicacao()
         {
             AdicionarDiagnostico("Detectando modo de comunicacao...");
-            string respostaApi2 = EnviarComandoATApi("SH", null, usarEscape: true, timeoutMs: 800);
+            string respostaApi2 = EnviarComandoATApi("SH", null, usarEscape: true, timeoutMs: 800, tentativas: 1);
             AdicionarDiagnostico($"Teste API2 SH -> {respostaApi2}");
             if (RespostaComDadoValida(respostaApi2))
             {
                 return ModoComunicacao.ApiModo2;
             }
 
-            string respostaApi1 = EnviarComandoATApi("SH", null, usarEscape: false, timeoutMs: 800);
+            string respostaApi1 = EnviarComandoATApi("SH", null, usarEscape: false, timeoutMs: 800, tentativas: 1);
             AdicionarDiagnostico($"Teste API1 SH -> {respostaApi1}");
             if (RespostaComDadoValida(respostaApi1))
             {
@@ -688,23 +705,38 @@ namespace Supervisor
             return ModoComunicacao.Desconhecido;
         }
 
-        private string EnviarComandoATApi(string comando, byte[] parametros, bool usarEscape, int timeoutMs)
+        private string EnviarComandoATApi(string comando, byte[] parametros, bool usarEscape, int timeoutMs, int tentativas)
         {
             string resposta = "N/A";
-            for (int tentativa = 1; tentativa <= TentativasComandoApi; tentativa++)
+            bool entradaDescartada = false;
+            for (int tentativa = 1; tentativa <= tentativas; tentativa++)
             {
+                LancarSeOperacaoSerialCancelada();
                 byte frameId = ObterFrameId();
                 byte[] frame = MontarFrameAT(comando, frameId, parametros, usarEscape);
 
-                portaSerial.DiscardInBuffer();
+                if (!entradaDescartada)
+                {
+                    portaSerial.DiscardInBuffer();
+                    entradaDescartada = true;
+                }
+
                 portaSerial.Write(frame, 0, frame.Length);
-                AdicionarDiagnostico($"TX API{(usarEscape ? "2" : "1")} AT{comando} tentativa {tentativa}/{TentativasComandoApi} [{BitConverter.ToString(frame)}]");
+                AdicionarDiagnostico($"TX API{(usarEscape ? "2" : "1")} AT{comando} tentativa {tentativa}/{tentativas} [{BitConverter.ToString(frame)}]");
 
                 resposta = LerRespostaAT(comando, frameId, TimeSpan.FromMilliseconds(timeoutMs), usarEscape);
-                AdicionarDiagnostico($"RX API{(usarEscape ? "2" : "1")} AT{comando} tentativa {tentativa}/{TentativasComandoApi} -> {resposta}");
+                AdicionarDiagnostico($"RX API{(usarEscape ? "2" : "1")} AT{comando} tentativa {tentativa}/{tentativas} -> {resposta}");
                 if (RespostaComunicacaoOk(resposta))
                 {
                     return resposta;
+                }
+
+                if (tentativa < tentativas)
+                {
+                    if (tokenOperacaoSerial.Value.WaitHandle.WaitOne(100))
+                    {
+                        LancarSeOperacaoSerialCancelada();
+                    }
                 }
             }
 
@@ -855,6 +887,7 @@ namespace Supervisor
 
             while (DateTime.UtcNow < limite)
             {
+                LancarSeOperacaoSerialCancelada();
                 while (portaSerial != null && portaSerial.IsOpen && portaSerial.BytesToRead > 0)
                 {
                     int b = portaSerial.ReadByte();
@@ -870,7 +903,10 @@ namespace Supervisor
                     break;
                 }
 
-                Thread.Sleep(10);
+                if (tokenOperacaoSerial.Value.WaitHandle.WaitOne(10))
+                {
+                    LancarSeOperacaoSerialCancelada();
+                }
             }
 
             return sb.ToString();
@@ -971,10 +1007,26 @@ namespace Supervisor
             return "N/A";
         }
 
+        private static bool NetworkIdCorresponde(string resposta, ushort esperado)
+        {
+            if (!RespostaComDadoValida(resposta))
+            {
+                return false;
+            }
+
+            if (!ushort.TryParse(resposta, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out ushort valorLido))
+            {
+                return false;
+            }
+
+            return valorLido == esperado;
+        }
+
         private byte[] LerFrameApi(DateTime limite, bool usarEscape)
         {
             while (DateTime.UtcNow < limite)
             {
+                LancarSeOperacaoSerialCancelada();
                 if (!TentarLerByteCru(limite, out byte startDelimiter))
                 {
                     return null;
@@ -1036,6 +1088,7 @@ namespace Supervisor
             valor = 0;
             while (DateTime.UtcNow < limite)
             {
+                LancarSeOperacaoSerialCancelada();
                 if (portaSerial != null && portaSerial.IsOpen && portaSerial.BytesToRead > 0)
                 {
                     int leitura = portaSerial.ReadByte();
@@ -1046,7 +1099,10 @@ namespace Supervisor
                     }
                 }
 
-                Thread.Sleep(5);
+                if (tokenOperacaoSerial.Value.WaitHandle.WaitOne(5))
+                {
+                    LancarSeOperacaoSerialCancelada();
+                }
             }
 
             return false;
@@ -1143,14 +1199,64 @@ namespace Supervisor
 
         private async Task<T> ExecutarSerialComTimeoutAsync<T>(Func<T> operacao, int timeoutMs, string mensagemTimeout)
         {
-            Task<T> task = Task.Run(operacao);
-            Task concluida = await Task.WhenAny(task, Task.Delay(timeoutMs));
-            if (concluida != task)
-            {
-                throw new TimeoutException(mensagemTimeout);
-            }
+            return await ExecutarSerialComTimeoutAsync(operacao, timeoutMs, mensagemTimeout, CancellationToken.None);
+        }
 
-            return await task;
+        private async Task<T> ExecutarSerialComTimeoutAsync<T>(Func<T> operacao, int timeoutMs, string mensagemTimeout, CancellationToken cancellationToken)
+        {
+            using (var timeoutCts = new CancellationTokenSource(timeoutMs))
+            using (var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(timeoutCts.Token, cancellationToken, operacoesSeriaisCts.Token))
+            {
+                Task<T> task = Task.Run(() =>
+                {
+                    CancellationToken anterior = tokenOperacaoSerial.Value;
+                    tokenOperacaoSerial.Value = linkedCts.Token;
+                    try
+                    {
+                        linkedCts.Token.ThrowIfCancellationRequested();
+                        return operacao();
+                    }
+                    finally
+                    {
+                        tokenOperacaoSerial.Value = anterior;
+                    }
+                }, linkedCts.Token);
+
+                try
+                {
+                    return await task;
+                }
+                catch (OperationCanceledException) when (timeoutCts.IsCancellationRequested)
+                {
+                    throw new TimeoutException(mensagemTimeout);
+                }
+            }
+        }
+
+        private void CancelarOperacoesSeriaisPendentes()
+        {
+            CancellationTokenSource atual = Interlocked.Exchange(ref operacoesSeriaisCts, new CancellationTokenSource());
+            try
+            {
+                atual.Cancel();
+            }
+            catch
+            {
+                // Ignora falha ao cancelar operacoes antigas.
+            }
+            finally
+            {
+                atual.Dispose();
+            }
+        }
+
+        private void LancarSeOperacaoSerialCancelada()
+        {
+            CancellationToken token = tokenOperacaoSerial.Value;
+            if (token.CanBeCanceled && token.IsCancellationRequested)
+            {
+                throw new OperationCanceledException(token);
+            }
         }
 
         private IDisposable IniciarOperacaoUi(string status)
