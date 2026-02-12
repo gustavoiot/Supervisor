@@ -23,9 +23,11 @@ namespace Supervisor
 
         private const string PlaceholderNetworkId = "ID";
         private const string PlaceholderNodeIdentifier = "Text";
+        private const int NodeIdentifierTamanhoMaximo = 20;
         private SerialPort portaSerial;
         private readonly Dictionary<string, string> portaMapeada = new Dictionary<string, string>();
         private System.Windows.Forms.Timer monitoramentoTimer;
+        private System.Windows.Forms.Timer atualizacaoAutomaticaTimer;
         private byte proximoFrameId = 1;
         private ModoComunicacao modoAtual = ModoComunicacao.Desconhecido;
 
@@ -43,6 +45,7 @@ namespace Supervisor
             InicializarPlaceholdersEntrada();
             LimparCamposDataCallAtual();
             AtualizarModoNaTela();
+            InicializarAtualizacaoAutomatica();
             AdicionarDiagnostico("Aplicacao iniciada.");
         }
 
@@ -57,36 +60,84 @@ namespace Supervisor
             comboBoxPortaCOM.Items.Clear();
             portaMapeada.Clear();
 
-            using (var searcher = new ManagementObjectSearcher("SELECT * FROM Win32_PnPEntity WHERE Name LIKE '%(COM%'"))
+            try
             {
-                foreach (var device in searcher.Get())
+                using (var searcher = new ManagementObjectSearcher("SELECT * FROM Win32_PnPEntity WHERE Name LIKE '%(COM%'"))
                 {
-                    string name = device["Name"]?.ToString();
-                    if (string.IsNullOrWhiteSpace(name))
+                    foreach (var device in searcher.Get())
                     {
-                        continue;
+                        string name = device["Name"]?.ToString();
+                        if (string.IsNullOrWhiteSpace(name))
+                        {
+                            continue;
+                        }
+
+                        int indexInicio = name.IndexOf("(COM", StringComparison.OrdinalIgnoreCase);
+                        int indexFim = name.IndexOf(")", indexInicio, StringComparison.OrdinalIgnoreCase);
+                        if (indexInicio < 0 || indexFim <= indexInicio)
+                        {
+                            continue;
+                        }
+
+                        string comPort = name.Substring(indexInicio + 1, indexFim - indexInicio - 1);
+                        string descricaoSemRepeticao = name.Substring(0, indexInicio).TrimEnd();
+                        string entradaFormatada = $"{comPort} - {descricaoSemRepeticao}";
+
+                        comboBoxPortaCOM.Items.Add(entradaFormatada);
+                        portaMapeada[entradaFormatada] = comPort;
                     }
-
-                    int indexInicio = name.IndexOf("(COM", StringComparison.OrdinalIgnoreCase);
-                    int indexFim = name.IndexOf(")", indexInicio, StringComparison.OrdinalIgnoreCase);
-                    if (indexInicio < 0 || indexFim <= indexInicio)
-                    {
-                        continue;
-                    }
-
-                    string comPort = name.Substring(indexInicio + 1, indexFim - indexInicio - 1);
-                    string descricaoSemRepeticao = name.Substring(0, indexInicio).TrimEnd();
-                    string entradaFormatada = $"{comPort} - {descricaoSemRepeticao}";
-
-                    comboBoxPortaCOM.Items.Add(entradaFormatada);
-                    portaMapeada[entradaFormatada] = comPort;
                 }
+            }
+            catch (ManagementException ex)
+            {
+                AdicionarDiagnostico($"Falha ao consultar portas COM via WMI: {ex.Message}");
+                CarregarPortasFallback();
+            }
+            catch (PlatformNotSupportedException ex)
+            {
+                AdicionarDiagnostico($"WMI indisponivel na plataforma atual: {ex.Message}");
+                CarregarPortasFallback();
             }
 
             if (comboBoxPortaCOM.Items.Count > 0)
             {
                 comboBoxPortaCOM.SelectedIndex = 0;
             }
+        }
+
+        private void CarregarPortasFallback()
+        {
+            foreach (string porta in SerialPort.GetPortNames().OrderBy(x => x, StringComparer.OrdinalIgnoreCase))
+            {
+                comboBoxPortaCOM.Items.Add(porta);
+                portaMapeada[porta] = porta;
+            }
+        }
+
+        private void InicializarAtualizacaoAutomatica()
+        {
+            atualizacaoAutomaticaTimer = new System.Windows.Forms.Timer
+            {
+                Interval = 3000
+            };
+
+            atualizacaoAutomaticaTimer.Tick += (s, e) =>
+            {
+                if (!ConexaoAtiva())
+                {
+                    return;
+                }
+
+                try
+                {
+                    AtualizarDiagnosticoDataCall();
+                    AtualizarConfiguracaoZigBeeAtual();
+                }
+                catch (Exception ex)
+                {
+                    AdicionarDiagnostico($"Falha na atualizacao automatica: {ex.Message}");
+                }
+            };
         }
 
         private void comboBoxPortaCOM_DropDown(object sender, EventArgs e)
@@ -148,6 +199,7 @@ namespace Supervisor
 
             AtualizarDiagnosticoDataCall();
             AtualizarConfiguracaoZigBeeAtual();
+            atualizacaoAutomaticaTimer?.Start();
         }
 
         private void DesconectarDataCall()
@@ -157,6 +209,11 @@ namespace Supervisor
                 monitoramentoTimer.Stop();
                 monitoramentoTimer.Dispose();
                 monitoramentoTimer = null;
+            }
+
+            if (atualizacaoAutomaticaTimer != null)
+            {
+                atualizacaoAutomaticaTimer.Stop();
             }
 
             if (portaSerial != null)
@@ -323,6 +380,12 @@ namespace Supervisor
                 return;
             }
 
+            if (!ValidarNodeIdentifier(nodeIdentifier, out string erroValidacaoNode))
+            {
+                MessageBox.Show(erroValidacaoNode, "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             try
             {
                 byte[] niBytes = Encoding.ASCII.GetBytes(nodeIdentifier);
@@ -374,6 +437,30 @@ namespace Supervisor
             }
 
             return ushort.TryParse(valor, NumberStyles.Integer, CultureInfo.InvariantCulture, out networkId);
+        }
+
+        private static bool ValidarNodeIdentifier(string nodeIdentifier, out string erro)
+        {
+            erro = null;
+            if (string.IsNullOrWhiteSpace(nodeIdentifier))
+            {
+                erro = "Informe um Node Identifier valido.";
+                return false;
+            }
+
+            if (nodeIdentifier.Length > NodeIdentifierTamanhoMaximo)
+            {
+                erro = $"Node Identifier deve ter no maximo {NodeIdentifierTamanhoMaximo} caracteres.";
+                return false;
+            }
+
+            if (nodeIdentifier.Any(c => c < 32 || c > 126))
+            {
+                erro = "Node Identifier deve conter apenas caracteres ASCII imprimiveis.";
+                return false;
+            }
+
+            return true;
         }
 
         private void InicializarPlaceholdersEntrada()
