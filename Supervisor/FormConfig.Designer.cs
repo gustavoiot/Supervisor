@@ -44,6 +44,8 @@
             this.NodeIdentifierAtual = new System.Windows.Forms.Label();
             this.EntradaNodeIdentifier = new System.Windows.Forms.TextBox();
             this.groupBoxDiagnostico = new System.Windows.Forms.GroupBox();
+            this.progressOperacao = new System.Windows.Forms.ProgressBar();
+            this.labelStatusOperacao = new System.Windows.Forms.Label();
             this.LabelModoComunicacao = new System.Windows.Forms.Label();
             this.txtDiagnostico = new System.Windows.Forms.TextBox();
             this.DataCallAtual.SuspendLayout();
@@ -224,6 +226,8 @@
             this.groupBoxDiagnostico.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBoxDiagnostico.Controls.Add(this.progressOperacao);
+            this.groupBoxDiagnostico.Controls.Add(this.labelStatusOperacao);
             this.groupBoxDiagnostico.Controls.Add(this.txtDiagnostico);
             this.groupBoxDiagnostico.Controls.Add(this.LabelModoComunicacao);
             this.groupBoxDiagnostico.Location = new System.Drawing.Point(12, 336);
@@ -232,6 +236,27 @@
             this.groupBoxDiagnostico.TabIndex = 4;
             this.groupBoxDiagnostico.TabStop = false;
             this.groupBoxDiagnostico.Text = "Diagnostico";
+            // 
+            // progressOperacao
+            // 
+            this.progressOperacao.Location = new System.Drawing.Point(227, 19);
+            this.progressOperacao.MarqueeAnimationSpeed = 25;
+            this.progressOperacao.Name = "progressOperacao";
+            this.progressOperacao.Size = new System.Drawing.Size(160, 18);
+            this.progressOperacao.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
+            this.progressOperacao.TabIndex = 3;
+            this.progressOperacao.Visible = false;
+            // 
+            // labelStatusOperacao
+            // 
+            this.labelStatusOperacao.AutoSize = true;
+            this.labelStatusOperacao.ForeColor = System.Drawing.SystemColors.HotTrack;
+            this.labelStatusOperacao.Location = new System.Drawing.Point(141, 24);
+            this.labelStatusOperacao.Name = "labelStatusOperacao";
+            this.labelStatusOperacao.Size = new System.Drawing.Size(38, 13);
+            this.labelStatusOperacao.TabIndex = 2;
+            this.labelStatusOperacao.Text = "Pronto";
+            this.labelStatusOperacao.Visible = false;
             // 
             // LabelModoComunicacao
             // 
@@ -296,6 +321,8 @@
         private System.Windows.Forms.Label NodeIdentifierAtual;
         private System.Windows.Forms.TextBox EntradaNodeIdentifier;
         private System.Windows.Forms.GroupBox groupBoxDiagnostico;
+        private System.Windows.Forms.ProgressBar progressOperacao;
+        private System.Windows.Forms.Label labelStatusOperacao;
         private System.Windows.Forms.Label LabelModoComunicacao;
         private System.Windows.Forms.TextBox txtDiagnostico;
     }

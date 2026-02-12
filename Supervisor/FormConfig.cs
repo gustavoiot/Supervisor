@@ -7,6 +7,7 @@ using System.Linq;
 using System.Management;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Supervisor
@@ -25,12 +26,15 @@ namespace Supervisor
         private const string PlaceholderNodeIdentifier = "Text";
         private const int NodeIdentifierTamanhoMaximo = 20;
         private const int TimeoutApiPadraoMs = 3500;
+        private const int TimeoutConexaoMs = 4500;
         private const int TentativasComandoApi = 2;
         private SerialPort portaSerial;
         private readonly Dictionary<string, string> portaMapeada = new Dictionary<string, string>();
         private readonly object serialSync = new object();
         private System.Windows.Forms.Timer monitoramentoTimer;
         private System.Windows.Forms.Timer atualizacaoAutomaticaTimer;
+        private bool atualizacaoAutomaticaEmExecucao;
+        private int operacoesPendentes;
         private byte proximoFrameId = 1;
         private ModoComunicacao modoAtual = ModoComunicacao.Desconhecido;
 
@@ -124,21 +128,26 @@ namespace Supervisor
                 Interval = 3000
             };
 
-            atualizacaoAutomaticaTimer.Tick += (s, e) =>
+            atualizacaoAutomaticaTimer.Tick += async (s, e) =>
             {
-                if (!ConexaoAtiva())
+                if (!ConexaoAtiva() || atualizacaoAutomaticaEmExecucao)
                 {
                     return;
                 }
 
                 try
                 {
-                    AtualizarDiagnosticoDataCall();
-                    AtualizarConfiguracaoZigBeeAtual();
+                    atualizacaoAutomaticaEmExecucao = true;
+                    await AtualizarDiagnosticoDataCallAsync();
+                    await AtualizarConfiguracaoZigBeeAtualAsync();
                 }
                 catch (Exception ex)
                 {
                     AdicionarDiagnostico($"Falha na atualizacao automatica: {ex.Message}");
+                }
+                finally
+                {
+                    atualizacaoAutomaticaEmExecucao = false;
                 }
             };
         }
@@ -148,7 +157,7 @@ namespace Supervisor
             CarregarPortasCOM();
         }
 
-        private void ConectarPortaCOM_Click(object sender, EventArgs e)
+        private async void ConectarPortaCOM_Click(object sender, EventArgs e)
         {
             if (portaSerial != null && portaSerial.IsOpen)
             {
@@ -165,13 +174,22 @@ namespace Supervisor
 
             try
             {
-                ConectarDataCall(portaSelecionada);
+                using (IniciarOperacaoUi("Conectando ao DataCall..."))
+                {
+                    await ConectarDataCallAsync(portaSelecionada);
+                }
+
                 MessageBox.Show($"Conectado ao DataCall em {portaSelecionada}.", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (UnauthorizedAccessException)
             {
                 DesconectarDataCall();
                 MessageBox.Show("A porta COM esta em uso ou foi bloqueada.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (TimeoutException ex)
+            {
+                DesconectarDataCall();
+                MessageBox.Show(ex.Message, "Timeout de conexao", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception ex)
             {
@@ -180,28 +198,38 @@ namespace Supervisor
             }
         }
 
-        private void ConectarDataCall(string portaSelecionada)
+        private async Task ConectarDataCallAsync(string portaSelecionada)
         {
             AdicionarDiagnostico($"Tentando conectar em {portaSelecionada}...");
             portaSerial = new SerialPort(portaSelecionada, 9600, Parity.None, 8, StopBits.One)
             {
                 Handshake = Handshake.None,
-                ReadTimeout = 500,
-                WriteTimeout = 500,
+                ReadTimeout = 350,
+                WriteTimeout = 350,
                 DtrEnable = true,
                 RtsEnable = true
             };
 
-            portaSerial.Open();
+            await ExecutarSerialComTimeoutAsync(() =>
+            {
+                portaSerial.Open();
+                return true;
+            }, TimeoutConexaoMs, "A abertura da porta serial expirou.");
+
             AdicionarDiagnostico("Porta serial aberta.");
             IniciarMonitoramento(portaSelecionada);
             AtualizarEstadoConexao(true);
-            modoAtual = DetectarModoComunicacao();
+
+            modoAtual = await ExecutarSerialComTimeoutAsync(
+                () => DetectarModoComunicacao(),
+                TimeoutConexaoMs,
+                "Nao foi possivel detectar o modo de comunicacao dentro do tempo limite.");
+
             AtualizarModoNaTela();
             AdicionarDiagnostico($"Modo detectado: {modoAtual}.");
 
-            AtualizarDiagnosticoDataCall();
-            AtualizarConfiguracaoZigBeeAtual();
+            await AtualizarDiagnosticoDataCallAsync();
+            await AtualizarConfiguracaoZigBeeAtualAsync();
             atualizacaoAutomaticaTimer?.Start();
         }
 
@@ -289,21 +317,27 @@ namespace Supervisor
                 && RespostaComunicacaoOk(resposta);
         }
 
-        private void AtualizarDiagnosticoDataCall()
+        private async Task AtualizarDiagnosticoDataCallAsync()
         {
             AdicionarDiagnostico("Lendo SH/SL/AP...");
             try
             {
-                using (SuspenderAtualizacaoAutomatica())
+                var resultado = await ExecutarSerialComTimeoutAsync(() =>
                 {
-                    string respostaSH = EnviarComandoAT("SH");
-                    string respostaSL = EnviarComandoAT("SL");
-                    string respostaAP = EnviarComandoAT("AP");
+                    using (SuspenderAtualizacaoAutomatica())
+                    {
+                        return new
+                        {
+                            SH = EnviarComandoAT("SH"),
+                            SL = EnviarComandoAT("SL"),
+                            AP = EnviarComandoAT("AP")
+                        };
+                    }
+                }, TimeoutApiPadraoMs * 2, "Timeout ao ler SH/SL/AP.");
 
-                    EndAlto.Text = RespostaComDadoValida(respostaSH) ? respostaSH : "N/A";
-                    EndBaixo.Text = RespostaComDadoValida(respostaSL) ? respostaSL : "N/A";
-                    APIMode.Text = $"AP: {(RespostaComDadoValida(respostaAP) ? respostaAP : "N/A")}";
-                }
+                EndAlto.Text = RespostaComDadoValida(resultado.SH) ? resultado.SH : "N/A";
+                EndBaixo.Text = RespostaComDadoValida(resultado.SL) ? resultado.SL : "N/A";
+                APIMode.Text = $"AP: {(RespostaComDadoValida(resultado.AP) ? resultado.AP : "N/A")}";
             }
             catch
             {
@@ -312,19 +346,25 @@ namespace Supervisor
             }
         }
 
-        private void AtualizarConfiguracaoZigBeeAtual()
+        private async Task AtualizarConfiguracaoZigBeeAtualAsync()
         {
             AdicionarDiagnostico("Lendo ID/NI...");
             try
             {
-                using (SuspenderAtualizacaoAutomatica())
+                var resultado = await ExecutarSerialComTimeoutAsync(() =>
                 {
-                    string networkIdAtual = EnviarComandoAT("ID");
-                    string nodeIdentifierAtual = EnviarComandoAT("NI");
+                    using (SuspenderAtualizacaoAutomatica())
+                    {
+                        return new
+                        {
+                            Id = EnviarComandoAT("ID"),
+                            Ni = EnviarComandoAT("NI")
+                        };
+                    }
+                }, TimeoutApiPadraoMs * 2, "Timeout ao ler ID/NI.");
 
-                    RedeZB.Text = RespostaComDadoValida(networkIdAtual) ? networkIdAtual.PadLeft(4, '0') : "N/A";
-                    NodeIdentifierAtual.Text = RespostaComDadoValida(nodeIdentifierAtual) ? nodeIdentifierAtual : "N/A";
-                }
+                RedeZB.Text = RespostaComDadoValida(resultado.Id) ? resultado.Id.PadLeft(4, '0') : "N/A";
+                NodeIdentifierAtual.Text = RespostaComDadoValida(resultado.Ni) ? resultado.Ni : "N/A";
             }
             catch
             {
@@ -334,7 +374,7 @@ namespace Supervisor
             }
         }
 
-        private void ConfigRedeZB_Click(object sender, EventArgs e)
+        private async void ConfigRedeZB_Click(object sender, EventArgs e)
         {
             if (!ConexaoAtiva())
             {
@@ -350,22 +390,29 @@ namespace Supervisor
 
             try
             {
-                using (SuspenderAtualizacaoAutomatica())
+                using (IniciarOperacaoUi("Configurando Network ID..."))
                 {
-                    byte[] idBytes = { (byte)(networkId >> 8), (byte)(networkId & 0xFF) };
-                    string respostaSet = EnviarComandoAT("ID", idBytes);
-                    if (!RespostaComunicacaoOk(respostaSet))
+                    string networkIdAtual = await ExecutarSerialComTimeoutAsync(() =>
                     {
-                        throw new InvalidOperationException($"Falha ao enviar o comando ID (retorno: {respostaSet}).");
-                    }
+                        using (SuspenderAtualizacaoAutomatica())
+                        {
+                            byte[] idBytes = { (byte)(networkId >> 8), (byte)(networkId & 0xFF) };
+                            string respostaSet = EnviarComandoAT("ID", idBytes);
+                            if (!RespostaComunicacaoOk(respostaSet))
+                            {
+                                throw new InvalidOperationException($"Falha ao enviar o comando ID (retorno: {respostaSet}).");
+                            }
 
-                    string respostaWrite = EnviarComandoAT("WR");
-                    if (!RespostaComunicacaoOk(respostaWrite))
-                    {
-                        throw new InvalidOperationException($"Falha ao persistir configuracao no DataCall (retorno: {respostaWrite}).");
-                    }
+                            string respostaWrite = EnviarComandoAT("WR");
+                            if (!RespostaComunicacaoOk(respostaWrite))
+                            {
+                                throw new InvalidOperationException($"Falha ao persistir configuracao no DataCall (retorno: {respostaWrite}).");
+                            }
 
-                    string networkIdAtual = EnviarComandoAT("ID");
+                            return EnviarComandoAT("ID");
+                        }
+                    }, TimeoutApiPadraoMs * 2, "Timeout ao configurar o Network ID.");
+
                     RedeZB.Text = RespostaComDadoValida(networkIdAtual) ? networkIdAtual.PadLeft(4, '0') : "N/A";
                     AdicionarDiagnostico($"Network ID configurado para {RedeZB.Text}.");
                 }
@@ -377,7 +424,7 @@ namespace Supervisor
             }
         }
 
-        private void ConfigNodeIdentifier_Click(object sender, EventArgs e)
+        private async void ConfigNodeIdentifier_Click(object sender, EventArgs e)
         {
             if (!ConexaoAtiva())
             {
@@ -400,22 +447,29 @@ namespace Supervisor
 
             try
             {
-                using (SuspenderAtualizacaoAutomatica())
+                using (IniciarOperacaoUi("Configurando Node Identifier..."))
                 {
-                    byte[] niBytes = Encoding.ASCII.GetBytes(nodeIdentifier);
-                    string respostaSet = EnviarComandoAT("NI", niBytes);
-                    if (!RespostaComunicacaoOk(respostaSet))
+                    string nodeIdentifierAtual = await ExecutarSerialComTimeoutAsync(() =>
                     {
-                        throw new InvalidOperationException($"Falha ao enviar o comando NI (retorno: {respostaSet}).");
-                    }
+                        using (SuspenderAtualizacaoAutomatica())
+                        {
+                            byte[] niBytes = Encoding.ASCII.GetBytes(nodeIdentifier);
+                            string respostaSet = EnviarComandoAT("NI", niBytes);
+                            if (!RespostaComunicacaoOk(respostaSet))
+                            {
+                                throw new InvalidOperationException($"Falha ao enviar o comando NI (retorno: {respostaSet}).");
+                            }
 
-                    string respostaWrite = EnviarComandoAT("WR");
-                    if (!RespostaComunicacaoOk(respostaWrite))
-                    {
-                        throw new InvalidOperationException($"Falha ao persistir configuracao no DataCall (retorno: {respostaWrite}).");
-                    }
+                            string respostaWrite = EnviarComandoAT("WR");
+                            if (!RespostaComunicacaoOk(respostaWrite))
+                            {
+                                throw new InvalidOperationException($"Falha ao persistir configuracao no DataCall (retorno: {respostaWrite}).");
+                            }
 
-                    string nodeIdentifierAtual = EnviarComandoAT("NI");
+                            return EnviarComandoAT("NI");
+                        }
+                    }, TimeoutApiPadraoMs * 2, "Timeout ao configurar Node Identifier.");
+
                     NodeIdentifierAtual.Text = RespostaComDadoValida(nodeIdentifierAtual) ? nodeIdentifierAtual : "N/A";
                     AdicionarDiagnostico($"Node Identifier configurado para {NodeIdentifierAtual.Text}.");
                 }
@@ -616,27 +670,21 @@ namespace Supervisor
         private ModoComunicacao DetectarModoComunicacao()
         {
             AdicionarDiagnostico("Detectando modo de comunicacao...");
-            string respostaApi2 = EnviarComandoATApi("SH", null, usarEscape: true, timeoutMs: 1800);
+            string respostaApi2 = EnviarComandoATApi("SH", null, usarEscape: true, timeoutMs: 800);
             AdicionarDiagnostico($"Teste API2 SH -> {respostaApi2}");
             if (RespostaComDadoValida(respostaApi2))
             {
                 return ModoComunicacao.ApiModo2;
             }
 
-            string respostaApi1 = EnviarComandoATApi("SH", null, usarEscape: false, timeoutMs: 1800);
+            string respostaApi1 = EnviarComandoATApi("SH", null, usarEscape: false, timeoutMs: 800);
             AdicionarDiagnostico($"Teste API1 SH -> {respostaApi1}");
             if (RespostaComDadoValida(respostaApi1))
             {
                 return ModoComunicacao.ApiModo1;
             }
 
-            string respostaTexto = EnviarComandoATTexto("SH", null);
-            AdicionarDiagnostico($"Teste AT texto SH -> {respostaTexto}");
-            if (RespostaComDadoValida(respostaTexto))
-            {
-                return ModoComunicacao.AtTexto;
-            }
-
+            AdicionarDiagnostico("Modo nao identificado durante o bootstrap rapido. Fallback sera aplicado sob demanda.");
             return ModoComunicacao.Desconhecido;
         }
 
@@ -665,18 +713,42 @@ namespace Supervisor
 
         private IDisposable SuspenderAtualizacaoAutomatica()
         {
-            bool estavaAtivo = atualizacaoAutomaticaTimer != null && atualizacaoAutomaticaTimer.Enabled;
-            if (estavaAtivo)
+            bool estavaAtivo = false;
+            Action pausar = () =>
             {
-                atualizacaoAutomaticaTimer.Stop();
+                estavaAtivo = atualizacaoAutomaticaTimer != null && atualizacaoAutomaticaTimer.Enabled;
+                if (estavaAtivo)
+                {
+                    atualizacaoAutomaticaTimer.Stop();
+                }
+            };
+
+            if (InvokeRequired)
+            {
+                Invoke((MethodInvoker)(() => pausar()));
+            }
+            else
+            {
+                pausar();
             }
 
             return new AutoReativacaoTimer(() =>
             {
-                if (estavaAtivo && ConexaoAtiva())
+                Action retomar = () =>
                 {
-                    atualizacaoAutomaticaTimer?.Start();
+                    if (estavaAtivo && ConexaoAtiva())
+                    {
+                        atualizacaoAutomaticaTimer?.Start();
+                    }
+                };
+
+                if (InvokeRequired)
+                {
+                    BeginInvoke((MethodInvoker)(() => retomar()));
+                    return;
                 }
+
+                retomar();
             });
         }
 
@@ -1067,6 +1139,59 @@ namespace Supervisor
             }
 
             txtDiagnostico.AppendText(linha + Environment.NewLine);
+        }
+
+        private async Task<T> ExecutarSerialComTimeoutAsync<T>(Func<T> operacao, int timeoutMs, string mensagemTimeout)
+        {
+            Task<T> task = Task.Run(operacao);
+            Task concluida = await Task.WhenAny(task, Task.Delay(timeoutMs));
+            if (concluida != task)
+            {
+                throw new TimeoutException(mensagemTimeout);
+            }
+
+            return await task;
+        }
+
+        private IDisposable IniciarOperacaoUi(string status)
+        {
+            if (InvokeRequired)
+            {
+                return (IDisposable)Invoke(new Func<IDisposable>(() => IniciarOperacaoUi(status)));
+            }
+
+            operacoesPendentes++;
+            progressOperacao.Visible = true;
+            progressOperacao.Style = ProgressBarStyle.Marquee;
+            progressOperacao.MarqueeAnimationSpeed = 25;
+            labelStatusOperacao.Visible = true;
+            labelStatusOperacao.Text = status;
+            ConectarPortaCOM.Enabled = false;
+
+            return new AutoReativacaoTimer(() =>
+            {
+                if (InvokeRequired)
+                {
+                    BeginInvoke((MethodInvoker)(() => EncerrarOperacaoUi()));
+                    return;
+                }
+
+                EncerrarOperacaoUi();
+            });
+        }
+
+        private void EncerrarOperacaoUi()
+        {
+            operacoesPendentes = Math.Max(0, operacoesPendentes - 1);
+            bool ocupado = operacoesPendentes > 0;
+            progressOperacao.Visible = ocupado;
+            labelStatusOperacao.Visible = ocupado;
+            if (!ocupado)
+            {
+                labelStatusOperacao.Text = "Pronto";
+            }
+
+            ConectarPortaCOM.Enabled = !ocupado;
         }
 
         private static string SanitizarResposta(string resposta)
