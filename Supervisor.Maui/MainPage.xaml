@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Supervisor.Maui.MainPage"
+             Title="Supervisor Application 6.0"
+             BackgroundColor="#11161d">
+
+    <Grid RowDefinitions="Auto,*" RowSpacing="0">
+        <Border Grid.Row="0" BackgroundColor="#1c2430" Stroke="#2f3a4a" StrokeThickness="1" Padding="12">
+            <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto" ColumnSpacing="10">
+                <Button Text="Iniciar Monitoramento" Clicked="OnStartMonitoringClicked" />
+                <Button Grid.Column="1" Text="Atualizar Mapa" Clicked="OnRefreshMapClicked" />
+                <Button Grid.Column="2" Text="Base Legada" Clicked="OnLoadLegacyClicked" />
+                <Button Grid.Column="3" Text="Configurar Datacall" Clicked="OnOpenDataCallConfigClicked" />
+                <Picker Grid.Column="4" x:Name="MapLayerPicker" SelectedIndexChanged="OnMapLayerChanged" WidthRequest="120" />
+
+                <Label Grid.Column="5" x:Name="StatusLabel" TextColor="#d4deea" VerticalOptions="Center" />
+
+                <HorizontalStackLayout Grid.Column="6" Spacing="14" VerticalOptions="Center">
+                    <Label x:Name="HarvesterCountLabel" TextColor="#ffb703" />
+                    <Label x:Name="TransshipmentCountLabel" TextColor="#8ecae6" />
+                    <Label x:Name="TotalCountLabel" TextColor="#d4deea" />
+                </HorizontalStackLayout>
+            </Grid>
+        </Border>
+
+        <WebView Grid.Row="1" x:Name="MapWebView" Navigated="OnMapNavigated" />
+
+        <Grid x:Name="DataCallPopupOverlay"
+              Grid.RowSpan="2"
+              IsVisible="False"
+              BackgroundColor="#99000000"
+              Padding="24">
+            <Border HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    MaximumWidthRequest="620"
+                    MinimumWidthRequest="520"
+                    BackgroundColor="#1b2330"
+                    Stroke="#3c4d66"
+                    StrokeThickness="1"
+                    Padding="18">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                      ColumnDefinitions="Auto,*"
+                      RowSpacing="10"
+                      ColumnSpacing="10">
+                    <Label Grid.ColumnSpan="2"
+                           Text="Configuracao de Datacall"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#e2edf9" />
+
+                    <Label Grid.Row="1" Text="Porta COM" TextColor="#c8d8eb" VerticalOptions="Center" />
+                    <Picker Grid.Row="1" Grid.Column="1" x:Name="DataCallComPicker" />
+
+                    <Label Grid.Row="2" Text="Rede Atual" TextColor="#c8d8eb" VerticalOptions="Center" />
+                    <Entry Grid.Row="2" Grid.Column="1" x:Name="CurrentNetworkEntry" IsReadOnly="True" />
+
+                    <Label Grid.Row="3" Text="Nova Rede" TextColor="#c8d8eb" VerticalOptions="Center" />
+                    <Entry Grid.Row="3" Grid.Column="1" x:Name="NewNetworkEntry" Placeholder="Ex.: 0278" />
+
+                    <Label Grid.Row="4" Grid.ColumnSpan="2" x:Name="DataCallStatusLabel" TextColor="#9fb9d8" />
+
+                    <Label Grid.Row="5" Grid.ColumnSpan="2" x:Name="DataCallFramesLabel" TextColor="#78d4ff" FontSize="12" LineBreakMode="WordWrap" />
+
+                    <HorizontalStackLayout Grid.Row="6" Grid.ColumnSpan="2" HorizontalOptions="End" Spacing="10">
+                        <Button Text="Conectar" Clicked="OnDataCallConnectClicked" />
+                        <Button Text="Salvar" Clicked="OnDataCallSaveClicked" />
+                        <Button Text="Fechar" Clicked="OnCloseDataCallConfigClicked" />
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

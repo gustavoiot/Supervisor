@@ -1,0 +1,5507 @@
+{
+  "excel_path": "C:\\Users\\GustavoMotaTeixeira\\Desktop\\Supervisor\\Descrição Comunicação M2M.xlsx",
+  "sheet_count": 166,
+  "commands_count": 284,
+  "commands": [
+    {
+      "command": "ZIC10",
+      "sheets": [
+        "LÍDER",
+        "TPL",
+        "ZIC10",
+        "ZIC10 LI"
+      ],
+      "funcoes": [
+        "5",
+        "Responder caminhão construção"
+      ],
+      "examples": [
+        [
+          "ZIC10",
+          "Responder caminhão construção",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIC10"
+        ],
+        [
+          "1",
+          "ZIC10",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIC10 - Responder caminhão construção",
+      "sheets": [
+        "ZIC10",
+        "ZIC10 LI"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIC10 - Responder caminhão construção"
+        ],
+        [
+          "ZIC10 - Responder caminhão construção"
+        ]
+      ]
+    },
+    {
+      "command": "ZIC11",
+      "sheets": [
+        "LÍDER",
+        "TPL",
+        "ZIC11",
+        "ZIC11 LI"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar ZB Caminhão"
+      ],
+      "examples": [
+        [
+          "ZIC11",
+          "Enviar ZB Caminhão",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIC11"
+        ],
+        [
+          "1",
+          "ZIC11",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIC11 - Enviar ZB Caminhão",
+      "sheets": [
+        "ZIC11",
+        "ZIC11 LI"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIC11 - Enviar ZB Caminhão"
+        ],
+        [
+          "ZIC11 - Enviar ZB Caminhão"
+        ]
+      ]
+    },
+    {
+      "command": "ZIC12",
+      "sheets": [
+        "TPL",
+        "ZIC12"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar ZB Basculhando Colheitadeira"
+      ],
+      "examples": [
+        [
+          "ZIC12",
+          "Enviar ZB Basculhando Colheitadeira",
+          "Mais detalhes"
+        ],
+        [
+          "1",
+          "ZIC12",
+          "5",
+          "Trama inicial (Cabeçalho)",
+          "→",
+          "Observação - Se o tipoefetivo for 32 (transbordo), é ZIT12."
+        ]
+      ]
+    },
+    {
+      "command": "ZIC12 - Enviar ZB Basculando Colheitadeira",
+      "sheets": [
+        "ZIC12"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIC12 - Enviar ZB Basculando Colheitadeira"
+        ]
+      ]
+    },
+    {
+      "command": "ZIC12/ZIT12",
+      "sheets": [
+        "ZIC12"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "VOLTAR",
+          "ZIC12/ZIT12"
+        ]
+      ]
+    },
+    {
+      "command": "ZIE20",
+      "sheets": [
+        "TPL",
+        "ZIE20"
+      ],
+      "funcoes": [
+        "5",
+        "Fazer ZIG20 para kijos CCT Nuvem - CLEANER"
+      ],
+      "examples": [
+        [
+          "ZIE20",
+          "Fazer ZIG20 para kijos CCT Nuvem - CLEANER",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIE20"
+        ],
+        [
+          "1",
+          "ZIE20",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIE20 - Faz ZIG20 para kijos CCT - CLEANER",
+      "sheets": [
+        "ZIE20"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIE20 - Faz ZIG20 para kijos CCT - CLEANER"
+        ]
+      ]
+    },
+    {
+      "command": "ZIE22",
+      "sheets": [
+        "TPL"
+      ],
+      "funcoes": [
+        "Enviar ZB efetivo Madeira - CLEANER"
+      ],
+      "examples": [
+        [
+          "ZIE22",
+          "Enviar ZB efetivo Madeira - CLEANER",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIE22/ZIG22/ZIV22",
+      "sheets": [
+        "ZIE22"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "VOLTAR",
+          "ZIE22/ZIG22/ZIV22"
+        ]
+      ]
+    },
+    {
+      "command": "ZIE2H",
+      "sheets": [
+        "TPL",
+        "ZIE2H"
+      ],
+      "funcoes": [
+        "Enviar ZIG por QrCode - CLEANER"
+      ],
+      "examples": [
+        [
+          "ZIE2H",
+          "Enviar ZIG por QrCode - CLEANER",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIE2H"
+        ]
+      ]
+    },
+    {
+      "command": "ZIE2H - Enviar ZIG por QR Code - CLEANER",
+      "sheets": [
+        "ZIE2H"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIE2H - Enviar ZIG por QR Code - CLEANER"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG10",
+      "sheets": [
+        "COLHEDORA",
+        "TPL",
+        "ZIG10",
+        "ZIG10 TPL"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar ZIG10",
+        "Enviar efetivo"
+      ],
+      "examples": [
+        [
+          "ZIG10",
+          "Enviar ZIG10",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG10"
+        ],
+        [
+          "1",
+          "ZIG10",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG10 - Enviar efetivo",
+      "sheets": [
+        "ZIG10"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG10 - Enviar efetivo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG10 - Enviar ZIG10",
+      "sheets": [
+        "ZIG10 TPL"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG10 - Enviar ZIG10"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG13",
+      "sheets": [
+        "COLHEDORA",
+        "TPL",
+        "ZIG13",
+        "ZIG13 TPL"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar manobra"
+      ],
+      "examples": [
+        [
+          "ZIG13",
+          "Enviar manobra",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG13"
+        ],
+        [
+          "1",
+          "ZIG13",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG13 - Enviar manobra",
+      "sheets": [
+        "ZIG13",
+        "ZIG13 TPL"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG13 - Enviar manobra"
+        ],
+        [
+          "ZIG13 - Enviar manobra"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG14",
+      "sheets": [
+        "COLHEDORA"
+      ],
+      "funcoes": [
+        "Pedir transbordo (Se BQFila for 1)"
+      ],
+      "examples": [
+        [
+          "ZIG14",
+          "Pedir transbordo (Se BQFila for 1)",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG14/ZIG19",
+      "sheets": [
+        "ZIG14"
+      ],
+      "funcoes": [
+        "5"
+      ],
+      "examples": [
+        [
+          "VOLTAR",
+          "ZIG14/ZIG19"
+        ],
+        [
+          "1",
+          "ZIG14/ZIG19",
+          "5",
+          "Trama inicial (Cabeçalho)",
+          "→",
+          "ZIG14 - BQFila = 1 / ZIG19 - BQFila = 2"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG14/ZIG19 - Pedir transbordo",
+      "sheets": [
+        "ZIG14"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG14/ZIG19 - Pedir transbordo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG15",
+      "sheets": [
+        "LÍDER",
+        "TPL",
+        "ZIG15",
+        "ZIG15 LI"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar ZB efetivo"
+      ],
+      "examples": [
+        [
+          "ZIG15",
+          "Enviar ZB efetivo",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG15"
+        ],
+        [
+          "1",
+          "ZIG15",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG15 - Enviar ZB efetivo",
+      "sheets": [
+        "ZIG15",
+        "ZIG15 LI"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG15 - Enviar ZB efetivo"
+        ],
+        [
+          "ZIG15 - Enviar ZB efetivo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG16",
+      "sheets": [
+        "COLHEDORA",
+        "ZIG16"
+      ],
+      "funcoes": [
+        "5",
+        "Aceitar transbordo"
+      ],
+      "examples": [
+        [
+          "ZIG16",
+          "Aceitar transbordo",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG16"
+        ],
+        [
+          "1",
+          "ZIG16",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG16 - Aceitar transbordo",
+      "sheets": [
+        "ZIG16"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG16 - Aceitar transbordo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG17",
+      "sheets": [
+        "COLHEDORA",
+        "ZIG17"
+      ],
+      "funcoes": [
+        "5",
+        "Guia Trator"
+      ],
+      "examples": [
+        [
+          "ZIG17",
+          "Guia Trator",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG17"
+        ],
+        [
+          "1",
+          "ZIG17",
+          "5",
+          "Trama inicial (Cabeçalho)",
+          "11",
+          "22.78415",
+          "8",
+          "Latitude da próxima saída"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG17 - Guia Trator",
+      "sheets": [
+        "ZIG17"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG17 - Guia Trator",
+          "OTIMIZAFUT > 0"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG18",
+      "sheets": [
+        "COLHEDORA"
+      ],
+      "funcoes": [
+        "Enviar informações de trator (Geral)"
+      ],
+      "examples": [
+        [
+          "ZIG18",
+          "Enviar informações de trator (Geral)",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG18/ZIG1a",
+      "sheets": [
+        "ZIG18"
+      ],
+      "funcoes": [
+        "5"
+      ],
+      "examples": [
+        [
+          "VOLTAR",
+          "ZIG18/ZIG1a"
+        ],
+        [
+          "1",
+          "ZIG18/ZIG1a",
+          "5",
+          "Trama inicial (Cabeçalho)",
+          "→",
+          "ZIG18 - Trator geral / ZIG1a - Mi trator"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG18/ZIG1a - Enviar informações de trator",
+      "sheets": [
+        "ZIG18"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG18/ZIG1a - Enviar informações de trator"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG19",
+      "sheets": [
+        "COLHEDORA"
+      ],
+      "funcoes": [
+        "Pedir transbordo (Se BQFila for 2)"
+      ],
+      "examples": [
+        [
+          "ZIG19",
+          "Pedir transbordo (Se BQFila for 2)",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1a",
+      "sheets": [
+        "COLHEDORA"
+      ],
+      "funcoes": [
+        "Enviar informações de trator (Mi trator)"
+      ],
+      "examples": [
+        [
+          "ZIG1a",
+          "Enviar informações de trator (Mi trator)",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1C",
+      "sheets": [
+        "COLHEDORA",
+        "ZIG1C"
+      ],
+      "funcoes": [
+        "5",
+        "Pedir comboio"
+      ],
+      "examples": [
+        [
+          "ZIG1C",
+          "Pedir comboio",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG1C"
+        ],
+        [
+          "1",
+          "ZIG1C",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1C - Pedir comboio",
+      "sheets": [
+        "ZIG1C"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG1C - Pedir comboio"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1F",
+      "sheets": [
+        "COLHEDORA",
+        "ZIG1F"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar Parada"
+      ],
+      "examples": [
+        [
+          "ZIG1F",
+          "Enviar Parada",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG1F"
+        ],
+        [
+          "1",
+          "ZIG1F",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1F - Enviar Parada",
+      "sheets": [
+        "ZIG1F"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG1F - Enviar Parada"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1L",
+      "sheets": [
+        "COLHEDORA",
+        "ZIG1L"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar \"Desaloca Trator\""
+      ],
+      "examples": [
+        [
+          "ZIG1L",
+          "Enviar \"Desaloca Trator\"",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG1L"
+        ],
+        [
+          "1",
+          "ZIG1L",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1L - Enviar \"Desaloca Trator\"",
+      "sheets": [
+        "ZIG1L"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG1L - Enviar \"Desaloca Trator\""
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1P",
+      "sheets": [
+        "COLHEDORA",
+        "ZIG1P"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar informações de transporte prancha"
+      ],
+      "examples": [
+        [
+          "ZIG1P",
+          "Enviar informações de transporte prancha",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG1P"
+        ],
+        [
+          "1",
+          "ZIG1P",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1P - Enviar informações de transporte prancha",
+      "sheets": [
+        "ZIG1P"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG1P - Enviar informações de transporte prancha"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1Q",
+      "sheets": [
+        "COLHEDORA",
+        "ZIG1Q"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar resposta Q"
+      ],
+      "examples": [
+        [
+          "ZIG1Q",
+          "Enviar resposta Q",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG1Q"
+        ],
+        [
+          "1",
+          "ZIG1Q",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1Q - Enviar resposta Q",
+      "sheets": [
+        "ZIG1Q"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG1Q - Enviar resposta Q"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1R",
+      "sheets": [
+        "COLHEDORA",
+        "ZIG1R"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar ZIG R"
+      ],
+      "examples": [
+        [
+          "ZIG1R",
+          "Enviar ZIG R",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG1R"
+        ],
+        [
+          "1",
+          "ZIG1R",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1R - Enviar ZIG R",
+      "sheets": [
+        "ZIG1R"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG1R - Enviar ZIG R"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1T",
+      "sheets": [
+        "COLHEDORA",
+        "ZIG1T"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar informações de colhedora"
+      ],
+      "examples": [
+        [
+          "ZIG1T",
+          "Enviar informações de colhedora",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG1T"
+        ],
+        [
+          "1",
+          "ZIG1T",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1T - Enviar informações de colhedora",
+      "sheets": [
+        "ZIG1T"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG1T - Enviar informações de colhedora"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1V",
+      "sheets": [
+        "COLHEDORA",
+        "ZIG1V"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar ZIG1V"
+      ],
+      "examples": [
+        [
+          "ZIG1V",
+          "Enviar ZIG1V",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG1V"
+        ],
+        [
+          "1",
+          "ZIG1V",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG1V - Enviar ZIG1V",
+      "sheets": [
+        "ZIG1V"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG1V - Enviar ZIG1V"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG20",
+      "sheets": [
+        "TPL",
+        "TRANSBORDO",
+        "ZIG20",
+        "ZIG20 TPL",
+        "ZIG23",
+        "ZIG24"
+      ],
+      "funcoes": [
+        "5",
+        "Fazer ZIG20 para kijos CCT Nuvem"
+      ],
+      "examples": [
+        [
+          "ZIG20",
+          "Fazer ZIG20 para kijos CCT Nuvem",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG20"
+        ],
+        [
+          "1",
+          "ZIG20",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG20 - Faz ZIG20 para kijos CCT",
+      "sheets": [
+        "ZIG20",
+        "ZIG20 TPL"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG20 - Faz ZIG20 para kijos CCT"
+        ],
+        [
+          "ZIG20 - Faz ZIG20 para kijos CCT"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG21",
+      "sheets": [
+        "TPL",
+        "TRANSBORDO",
+        "ZIG21",
+        "ZIG21 TPL"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar ZIG21",
+        "Informar finalização de contingência"
+      ],
+      "examples": [
+        [
+          "ZIG21",
+          "Enviar ZIG21",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG21"
+        ],
+        [
+          "1",
+          "ZIG21",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG21 - Enviar ZIG21",
+      "sheets": [
+        "ZIG21 TPL"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG21 - Enviar ZIG21"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG21 - Informar finalização de contingência",
+      "sheets": [
+        "ZIG21"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG21 - Informar finalização de contingência"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG22",
+      "sheets": [
+        "TPL",
+        "TRANSBORDO",
+        "ZIE22",
+        "ZIG22"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar ZB efetivo Madeira",
+        "Identificar a carreta"
+      ],
+      "examples": [
+        [
+          "ZIG22",
+          "Enviar ZB efetivo Madeira",
+          "Mais detalhes"
+        ],
+        [
+          "1",
+          "ZIG22",
+          "5",
+          "Trama inicial (Cabeçalho)",
+          "→",
+          "Obs: ZIE22 - CLEANER / ZIV22 - CCTVINHACA > 0"
+        ],
+        [
+          "ZIG22",
+          "Identificar a carreta",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG22 - Enviar ZB efetivo Madeira",
+      "sheets": [
+        "ZIE22"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG22 - Enviar ZB efetivo Madeira"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG22 - Identificar a carreta",
+      "sheets": [
+        "ZIG22"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG22 - Identificar a carreta"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG23",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG23"
+      ],
+      "funcoes": [
+        "ZigCCT sem carreta, só com coordenadas"
+      ],
+      "examples": [
+        [
+          "ZIG23",
+          "ZigCCT sem carreta, só com coordenadas",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG23"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG23 - ZigCCT sem carreta, só com coordenadas",
+      "sheets": [
+        "ZIG23"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG23 - ZigCCT sem carreta, só com coordenadas"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG24",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG24"
+      ],
+      "funcoes": [
+        "Fazer ZIG24 para kijos CCT Nuvem - Manual"
+      ],
+      "examples": [
+        [
+          "ZIG24",
+          "Fazer ZIG24 para kijos CCT Nuvem - Manual",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG24"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG24 - Faz ZIG24 para kijos CCT - Manual",
+      "sheets": [
+        "ZIG24"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG24 - Faz ZIG24 para kijos CCT - Manual"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG25",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG25"
+      ],
+      "funcoes": [
+        "5",
+        "Buscar coordenador"
+      ],
+      "examples": [
+        [
+          "ZIG25",
+          "Buscar coordenador",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG25"
+        ],
+        [
+          "1",
+          "ZIG25",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG25 - Buscar coordenador",
+      "sheets": [
+        "ZIG25"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG25 - Buscar coordenador"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG26",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG26"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar transbordo em fila"
+      ],
+      "examples": [
+        [
+          "ZIG26",
+          "Enviar transbordo em fila",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG26"
+        ],
+        [
+          "1",
+          "ZIG26",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG26 - Enviar transbordo em fila",
+      "sheets": [
+        "ZIG26"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG26 - Enviar transbordo em fila"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG27",
+      "sheets": [
+        "TPL",
+        "ZIG27"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar CCT Madeira"
+      ],
+      "examples": [
+        [
+          "ZIG27",
+          "Enviar CCT Madeira",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG27"
+        ],
+        [
+          "1",
+          "ZIG27",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG27 - Enviar CCT Madeira",
+      "sheets": [
+        "ZIG27"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG27 - Enviar CCT Madeira"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG29",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG29"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar \"Sim\" pra Colhedora"
+      ],
+      "examples": [
+        [
+          "ZIG29",
+          "Enviar \"Sim\" pra Colhedora",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG29"
+        ],
+        [
+          "1",
+          "ZIG29",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG29 - Enviar \"Sim\" para Colhedora",
+      "sheets": [
+        "ZIG29"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG29 - Enviar \"Sim\" para Colhedora"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2B",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG2B"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar \"Apagar fila'"
+      ],
+      "examples": [
+        [
+          "ZIG2B",
+          "Enviar \"Apagar fila'",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2B"
+        ],
+        [
+          "1",
+          "ZIG2B",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2B - Enviar \"Apagar Fila\"",
+      "sheets": [
+        "ZIG2B"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2B - Enviar \"Apagar Fila\""
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2C",
+      "sheets": [
+        "CAMINHAO",
+        "COMBOIO",
+        "LÍDER",
+        "TPL",
+        "TRANSBORDO",
+        "ZIG2C",
+        "ZIG2C CA",
+        "ZIG2C CO",
+        "ZIG2C LI",
+        "ZIG2C TPL"
+      ],
+      "funcoes": [
+        "5",
+        "Pedir comboio"
+      ],
+      "examples": [
+        [
+          "ZIG2C",
+          "Pedir comboio",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2C"
+        ],
+        [
+          "1",
+          "ZIG2C",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2c",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG2 c"
+      ],
+      "funcoes": [
+        "5",
+        "Mandar carretas para coordenador"
+      ],
+      "examples": [
+        [
+          "ZIG2c",
+          "Mandar carretas para coordenador",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2c"
+        ],
+        [
+          "1",
+          "ZIG2c",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2c - Mandar carretas para coordenador",
+      "sheets": [
+        "ZIG2 c"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2c - Mandar carretas para coordenador"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2C - Pedir comboio",
+      "sheets": [
+        "ZIG2C",
+        "ZIG2C CA",
+        "ZIG2C CO",
+        "ZIG2C LI",
+        "ZIG2C TPL"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2C - Pedir comboio"
+        ],
+        [
+          "ZIG2C - Pedir comboio"
+        ],
+        [
+          "ZIG2C - Pedir comboio"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2D",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG2D"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar desengate da cana inteira"
+      ],
+      "examples": [
+        [
+          "ZIG2D",
+          "Enviar desengate da cana inteira",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2D"
+        ],
+        [
+          "1",
+          "ZIG2D",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2D - Enviar desengate da cana inteira",
+      "sheets": [
+        "ZIG2D"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2D - Enviar desengate da cana inteira"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2f",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG2f"
+      ],
+      "funcoes": [
+        "5",
+        "Informar o tanque cheio para colhedora"
+      ],
+      "examples": [
+        [
+          "ZIG2f",
+          "Informar o tanque cheio para colhedora",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2f"
+        ],
+        [
+          "1",
+          "ZIG2f",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2F",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG2F TB"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar Parada"
+      ],
+      "examples": [
+        [
+          "ZIG2F",
+          "Enviar Parada",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2F"
+        ],
+        [
+          "1",
+          "ZIG2F",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2F - Enviar Parada",
+      "sheets": [
+        "ZIG2F TB"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2F - Enviar Parada"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2f - Informar o tanque cheio para colhedora",
+      "sheets": [
+        "ZIG2f"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2f - Informar o tanque cheio para colhedora"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2G",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG2G"
+      ],
+      "funcoes": [
+        "5",
+        "Pedido da colhedora geral"
+      ],
+      "examples": [
+        [
+          "ZIG2G",
+          "Pedido da colhedora geral",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2G"
+        ],
+        [
+          "1",
+          "ZIG2G",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2G - Pedido da colhedora geral",
+      "sheets": [
+        "ZIG2G"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2G - Pedido da colhedora geral"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2H",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIE2H",
+        "ZIG2H"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar ZIG2H por QR Code"
+      ],
+      "examples": [
+        [
+          "1",
+          "ZIG2H",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ],
+        [
+          "ZIG2H",
+          "Enviar ZIG2H por QR Code",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2H"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2H - Enviar ZIG por QR Code",
+      "sheets": [
+        "ZIG2H"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2H - Enviar ZIG por QR Code"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2i",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG2i"
+      ],
+      "funcoes": [
+        "5",
+        "Mandar complementário"
+      ],
+      "examples": [
+        [
+          "ZIG2i",
+          "Mandar complementário",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2i"
+        ],
+        [
+          "1",
+          "ZIG2i",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2i - Mandar complementário",
+      "sheets": [
+        "ZIG2i"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2i - Mandar complementário"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2L",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG2L"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar \"Desaloca Trator\""
+      ],
+      "examples": [
+        [
+          "ZIG2L",
+          "Enviar \"Desaloca Trator\"",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2L"
+        ],
+        [
+          "1",
+          "ZIG2L",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2L - Enviar \"Desaloca Trator\"",
+      "sheets": [
+        "ZIG2L"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2L - Enviar \"Desaloca Trator\""
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2M",
+      "sheets": [
+        "CAMINHAO",
+        "COLHEDORA",
+        "COMBOIO",
+        "LÍDER",
+        "TPL",
+        "TRANSBORDO",
+        "ZIG2M",
+        "ZIG2M CA",
+        "ZIG2M CO",
+        "ZIG2M LI",
+        "ZIG2M TB",
+        "ZIG2M TPL"
+      ],
+      "funcoes": [
+        "5",
+        "Monitoramento de dados - Tx (KIJOCICLO)",
+        "Monitoramento de dados - Tx (TxOutrasXtend)",
+        "Monitoramento de dados - Tx (TxXtend)"
+      ],
+      "examples": [
+        [
+          "ZIG2M",
+          "Monitoramento de dados - Tx (TxXtend)",
+          "Mais detalhes"
+        ],
+        [
+          "ZIG2M",
+          "Monitoramento de dados - Tx (TxOutrasXtend)",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2M"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2m",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG2m T B"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar informações da colhedora"
+      ],
+      "examples": [
+        [
+          "ZIG2m",
+          "Enviar informações da colhedora",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2m"
+        ],
+        [
+          "1",
+          "ZIG2m",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2m - Enviar informações da colhedora",
+      "sheets": [
+        "ZIG2m T B"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2m - Enviar informações da colhedora"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2M - Monitoramento de dados de zigbee",
+      "sheets": [
+        "ZIG2M",
+        "ZIG2M CA",
+        "ZIG2M CO",
+        "ZIG2M LI",
+        "ZIG2M TB",
+        "ZIG2M TPL"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2M - Monitoramento de dados de zigbee"
+        ],
+        [
+          "ZIG2M - Monitoramento de dados de zigbee"
+        ],
+        [
+          "ZIG2M - Monitoramento de dados de zigbee"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2N",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG2N"
+      ],
+      "funcoes": [
+        "5",
+        "Envia 2N"
+      ],
+      "examples": [
+        [
+          "ZIG2N",
+          "Envia 2N",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2N"
+        ],
+        [
+          "1",
+          "ZIG2N",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2N - Enviar 2N",
+      "sheets": [
+        "ZIG2N"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2N - Enviar 2N"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2Q",
+      "sheets": [
+        "LÍDER",
+        "TPL",
+        "TRANSBORDO",
+        "ZIG2Q",
+        "ZIG2Q TPL",
+        "ZIGQ LI"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar resposta Q"
+      ],
+      "examples": [
+        [
+          "ZIG2Q",
+          "Enviar resposta Q",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2Q"
+        ],
+        [
+          "1",
+          "ZIG2Q",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2Q - Enviar resposta Q",
+      "sheets": [
+        "ZIG2Q",
+        "ZIG2Q TPL",
+        "ZIGQ LI"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2Q - Enviar resposta Q"
+        ],
+        [
+          "ZIG2Q - Enviar resposta Q"
+        ],
+        [
+          "ZIG2Q - Enviar resposta Q"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2R",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG2R"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar ZIG R"
+      ],
+      "examples": [
+        [
+          "ZIG2R",
+          "Enviar ZIG R",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2R"
+        ],
+        [
+          "1",
+          "ZIG2R",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2R - Enviar ZIG R",
+      "sheets": [
+        "ZIG2R"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2R - Enviar ZIG R"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2V",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIG2V",
+        "ZIG2V,3",
+        "ZIG2V,3 CO",
+        "ZIG2V,3 LI",
+        "ZIG2V,3 TPL",
+        "ZIG2V,3,",
+        "ZIG2V,3, CA"
+      ],
+      "funcoes": [
+        "5",
+        "Desalocamento de colhedora"
+      ],
+      "examples": [
+        [
+          "1",
+          "ZIG2V",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ],
+        [
+          "1",
+          "ZIG2V",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ],
+        [
+          "ZIG2V",
+          "Desalocamento de colhedora",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2V - Desalocamento de colhedora",
+      "sheets": [
+        "ZIG2V"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2V - Desalocamento de colhedora"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2V,3",
+      "sheets": [
+        "CAMINHAO",
+        "COLHEDORA",
+        "COMBOIO",
+        "LÍDER",
+        "TPL",
+        "TRANSBORDO",
+        "ZIG2V,3",
+        "ZIG2V,3 CO",
+        "ZIG2V,3 LI",
+        "ZIG2V,3 TPL",
+        "ZIG2V,3,",
+        "ZIG2V,3, CA"
+      ],
+      "funcoes": [
+        "Enviar motor de comboio"
+      ],
+      "examples": [
+        [
+          "ZIG2V,3",
+          "Enviar motor de comboio",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG2V,3"
+        ],
+        [
+          "ZIG2V,3",
+          "Enviar motor de comboio",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG2V,3 - Enviar motor de comboio",
+      "sheets": [
+        "ZIG2V,3",
+        "ZIG2V,3 CO",
+        "ZIG2V,3 LI",
+        "ZIG2V,3 TPL",
+        "ZIG2V,3,",
+        "ZIG2V,3, CA"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG2V,3 - Enviar motor de comboio"
+        ],
+        [
+          "ZIG2V,3 - Enviar motor de comboio"
+        ],
+        [
+          "ZIG2V,3 - Enviar motor de comboio"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG30",
+      "sheets": [
+        "CAMINHAO",
+        "TPL",
+        "TRANSBORDO",
+        "ZIG3 d",
+        "ZIG30 - Plantio",
+        "ZIG30 CA",
+        "ZIG30 TB",
+        "ZIG30 TPL",
+        "ZIG3d"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar ZIG30 - CCT grãos",
+        "Enviar ZIG30 - Plantio"
+      ],
+      "examples": [
+        [
+          "ZIG30",
+          "Enviar ZIG30 - Plantio",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG30"
+        ],
+        [
+          "1",
+          "ZIG30",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG30 - Enviar ZIG30 - CCT grãos",
+      "sheets": [
+        "ZIG30 CA",
+        "ZIG30 TB"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG30 - Enviar ZIG30 - CCT grãos"
+        ],
+        [
+          "ZIG30 - Enviar ZIG30 - CCT grãos"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG30 - Enviar ZIG30 - Plantio",
+      "sheets": [
+        "ZIG30 - Plantio",
+        "ZIG30 TPL"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG30 - Enviar ZIG30 - Plantio"
+        ],
+        [
+          "ZIG30 - Enviar ZIG30 - Plantio"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG33",
+      "sheets": [
+        "CAMINHAO",
+        "COLHEDORA",
+        "COMBOIO",
+        "LÍDER",
+        "TPL",
+        "TRANSBORDO",
+        "ZIG33",
+        "ZIG33 CA",
+        "ZIG33 CO",
+        "ZIG33 LI",
+        "ZIG33 TB",
+        "ZIG33 TPL"
+      ],
+      "funcoes": [
+        "5",
+        "Solicitação de envio de dados zb"
+      ],
+      "examples": [
+        [
+          "ZIG33",
+          "Solicitação de envio de dados zb",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG33"
+        ],
+        [
+          "1",
+          "ZIG33",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG33 - Solicitação de envio de dados zb",
+      "sheets": [
+        "ZIG33",
+        "ZIG33 CA",
+        "ZIG33 CO",
+        "ZIG33 LI",
+        "ZIG33 TB",
+        "ZIG33 TPL"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG33 - Solicitação de envio de dados zb"
+        ],
+        [
+          "ZIG33 - Solicitação de envio de dados zb"
+        ],
+        [
+          "ZIG33 - Solicitação de envio de dados zb"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG34",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG34"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar comunicação balança de entrada"
+      ],
+      "examples": [
+        [
+          "ZIG34",
+          "Enviar comunicação balança de entrada",
+          "Mais detalhes"
+        ],
+        [
+          "1",
+          "ZIG34",
+          "5",
+          "Trama inicial (Cabeçalho)",
+          "→",
+          "Importante: ZIG34 - Padrão / ZIG3T - Entrada 3T / ZIG35 - Sgib secundário / ZIG3N - CCT Nuvem"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG34 - Enviar comunicação de balança de entrada",
+      "sheets": [
+        "ZIG34"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG34 - Enviar comunicação de balança de entrada"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG34/ZIG35/ZIG3N/ZIG3T",
+      "sheets": [
+        "ZIG34"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "VOLTAR",
+          "ZIG34/ZIG35/ZIG3N/ZIG3T"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG35",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG35"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar comunicação balança de entrada - SGIB Secundário"
+      ],
+      "examples": [
+        [
+          "ZIG35",
+          "Enviar comunicação balança de entrada - SGIB Secundário",
+          "Mais detalhes"
+        ],
+        [
+          "1",
+          "ZIG35",
+          "5",
+          "Trama inicial (Cabeçalho)",
+          "→",
+          "Importante: ZIG35 - Manual / ZIG36 - Automático"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG35 - Enviar comunicação de balança de saída",
+      "sheets": [
+        "ZIG35"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG35 - Enviar comunicação de balança de saída"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG35*",
+      "sheets": [
+        "CAMINHAO"
+      ],
+      "funcoes": [
+        "Enviar comunicação balança de saída - Manual"
+      ],
+      "examples": [
+        [
+          "ZIG35*",
+          "Enviar comunicação balança de saída - Manual",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG35/ZIG36",
+      "sheets": [
+        "ZIG35"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "VOLTAR",
+          "ZIG35/ZIG36"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG36",
+      "sheets": [
+        "CAMINHAO"
+      ],
+      "funcoes": [
+        "Enviar comunicação balança de saída - Automático"
+      ],
+      "examples": [
+        [
+          "ZIG36",
+          "Enviar comunicação balança de saída - Automático",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG37",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG37"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar desengate de carretas no campo"
+      ],
+      "examples": [
+        [
+          "ZIG37",
+          "Enviar desengate de carretas no campo",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG37"
+        ],
+        [
+          "1",
+          "ZIG37",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG37 - Enviar desengate de carretas no campo",
+      "sheets": [
+        "ZIG37"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG37 - Enviar desengate de carretas no campo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG38",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG38"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar engate de carretas no campo"
+      ],
+      "examples": [
+        [
+          "ZIG38",
+          "Enviar engate de carretas no campo",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG38"
+        ],
+        [
+          "1",
+          "ZIG38",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG38 - Enviar engate de carretas no campo",
+      "sheets": [
+        "ZIG38"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG38 - Enviar engate de carretas no campo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3a",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG3a"
+      ],
+      "funcoes": [
+        "5",
+        "Buscar coordenador"
+      ],
+      "examples": [
+        [
+          "ZIG3a",
+          "Buscar coordenador",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3a"
+        ],
+        [
+          "1",
+          "ZIG3a",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3a - Buscar coordenador",
+      "sheets": [
+        "ZIG3a"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3a - Buscar coordenador"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3b",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG3b"
+      ],
+      "funcoes": [
+        "5",
+        "Buscar tratores"
+      ],
+      "examples": [
+        [
+          "ZIG3b",
+          "Buscar tratores",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3b"
+        ],
+        [
+          "1",
+          "ZIG3b",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3b - Buscar tratores",
+      "sheets": [
+        "ZIG3b"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3b - Buscar tratores"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3C",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG3C"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar dados de deslocamento carregado"
+      ],
+      "examples": [
+        [
+          "ZIG3C",
+          "Enviar dados de deslocamento carregado",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3C"
+        ],
+        [
+          "1",
+          "ZIG3C",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3C - Enviar dados de deslocamento carregando",
+      "sheets": [
+        "ZIG3C"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3C - Enviar dados de deslocamento carregando"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3d",
+      "sheets": [
+        "CAMINHAO",
+        "TRANSBORDO",
+        "ZIG3 d",
+        "ZIG3d"
+      ],
+      "funcoes": [
+        "Enviar ZIG3d (Não usado)",
+        "Enviar desengate de tratores"
+      ],
+      "examples": [
+        [
+          "ZIG3d",
+          "Enviar ZIG3d (Não usado)",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3d"
+        ],
+        [
+          "ZIG3d",
+          "Enviar desengate de tratores",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3d - Enviar desengate de tratores",
+      "sheets": [
+        "ZIG3d"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3d - Enviar desengate de tratores"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3d - Enviar ZIG3d",
+      "sheets": [
+        "ZIG3 d"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3d - Enviar ZIG3d"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3e",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG3e"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar engate de tratores"
+      ],
+      "examples": [
+        [
+          "ZIG3e",
+          "Enviar engate de tratores",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3e"
+        ],
+        [
+          "1",
+          "ZIG3e",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3e - Enviar engate de tratores",
+      "sheets": [
+        "ZIG3e"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3e - Enviar engate de tratores"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3F",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG3F"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar END"
+      ],
+      "examples": [
+        [
+          "ZIG3F",
+          "Enviar END",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3F"
+        ],
+        [
+          "1",
+          "ZIG3F",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3F - Enviar END",
+      "sheets": [
+        "ZIG3F"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3F - Enviar END"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3H",
+      "sheets": [
+        "CAMINHAO",
+        "TPL",
+        "ZIG3H",
+        "ZIG3H CA"
+      ],
+      "funcoes": [
+        "5",
+        "Confirmar o transbordo que está com carreta QrCode",
+        "Enviar carreta QrCode a transbordo"
+      ],
+      "examples": [
+        [
+          "ZIG3H",
+          "Confirmar o transbordo que está com carreta QrCode",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3H"
+        ],
+        [
+          "1",
+          "ZIG3H",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3H - Confirmar o transbordo que está com carreta QrCode",
+      "sheets": [
+        "ZIG3H"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3H - Confirmar o transbordo que está com carreta QrCode"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3H - Enviar carreta QrCode a transbordo",
+      "sheets": [
+        "ZIG3H CA"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3H - Enviar carreta QrCode a transbordo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3i",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG3i"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar dados das julietas que deixa em campo"
+      ],
+      "examples": [
+        [
+          "ZIG3i",
+          "Enviar dados das julietas que deixa em campo",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3i"
+        ],
+        [
+          "1",
+          "ZIG3i",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3i - Enviar dados das julietas que deix em campo",
+      "sheets": [
+        "ZIG3i"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3i - Enviar dados das julietas que deix em campo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3K",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG3K"
+      ],
+      "funcoes": [
+        "5",
+        "Responder balança"
+      ],
+      "examples": [
+        [
+          "ZIG3K",
+          "Responder balança",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3K"
+        ],
+        [
+          "1",
+          "ZIG3K",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3K - Responder balança",
+      "sheets": [
+        "ZIG3K"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3K - Responder balança"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3L",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG3L"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar fila de balança"
+      ],
+      "examples": [
+        [
+          "ZIG3L",
+          "Enviar fila de balança",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3L"
+        ],
+        [
+          "1",
+          "ZIG3L",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3L - Enviar fila de balança",
+      "sheets": [
+        "ZIG3L"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3L - Enviar fila de balança"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3M",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG3M"
+      ],
+      "funcoes": [
+        "5",
+        "Monitoramento de dados - Tx (TxXtend)",
+        "Monitoramento de dados - Tx (TxXtendOtras)"
+      ],
+      "examples": [
+        [
+          "ZIG3M",
+          "Monitoramento de dados - Tx (TxXtend)",
+          "Mais detalhes"
+        ],
+        [
+          "ZIG3M",
+          "Monitoramento de dados - Tx (TxXtendOtras)",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3M"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3M - Monitoramento de dados de zigbee",
+      "sheets": [
+        "ZIG3M"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3M - Monitoramento de dados de zigbee"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3N",
+      "sheets": [
+        "CAMINHAO"
+      ],
+      "funcoes": [
+        "Enviar comunicação balança de entrada - CCT Nuvem"
+      ],
+      "examples": [
+        [
+          "ZIG3N",
+          "Enviar comunicação balança de entrada - CCT Nuvem",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P",
+      "sheets": [
+        "ZIG3P"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "VOLTAR",
+          "ZIG3P"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P - Enviar caminhão em pátio",
+      "sheets": [
+        "ZIG3P"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3P - Enviar caminhão em pátio"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P,0",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG3P"
+      ],
+      "funcoes": [
+        "7",
+        "Enviar caminhão em pátio - Desengate normal"
+      ],
+      "examples": [
+        [
+          "ZIG3P,0",
+          "Enviar caminhão em pátio - Desengate normal",
+          "Mais detalhes"
+        ],
+        [
+          "1",
+          "ZIG3P,0",
+          "7",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P,1",
+      "sheets": [
+        "CAMINHAO"
+      ],
+      "funcoes": [
+        "Enviar caminhão em pátio - Engate"
+      ],
+      "examples": [
+        [
+          "ZIG3P,1",
+          "Enviar caminhão em pátio - Engate",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P,10",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG3P,10"
+      ],
+      "funcoes": [
+        "8",
+        "Enviar caminhão em mesa - Entrada e Saída"
+      ],
+      "examples": [
+        [
+          "ZIG3P,10",
+          "Enviar caminhão em mesa - Entrada e Saída",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3P,10"
+        ],
+        [
+          "1",
+          "ZIG3P,10",
+          "8",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P,10 - Enviar caminhão em mesa - Entrada e Saída",
+      "sheets": [
+        "ZIG3P,10"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3P,10 - Enviar caminhão em mesa - Entrada e Saída"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P,11",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG3P,11"
+      ],
+      "funcoes": [
+        "8",
+        "Enviar caminhão em mesa - Carretas"
+      ],
+      "examples": [
+        [
+          "ZIG3P,11",
+          "Enviar caminhão em mesa - Carretas",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3P,11"
+        ],
+        [
+          "1",
+          "ZIG3P,11",
+          "8",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P,11 - Enviar caminhão em mesa - Carretas",
+      "sheets": [
+        "ZIG3P,11"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3P,11 - Enviar caminhão em mesa - Carretas"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P,2",
+      "sheets": [
+        "CAMINHAO"
+      ],
+      "funcoes": [
+        "Enviar caminhão em pátio - Selecionar"
+      ],
+      "examples": [
+        [
+          "ZIG3P,2",
+          "Enviar caminhão em pátio - Selecionar",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P,3",
+      "sheets": [
+        "CAMINHAO"
+      ],
+      "funcoes": [
+        "Enviar caminhão em pátio - Solicitar qual engata"
+      ],
+      "examples": [
+        [
+          "ZIG3P,3",
+          "Enviar caminhão em pátio - Solicitar qual engata",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P,4",
+      "sheets": [
+        "CAMINHAO"
+      ],
+      "funcoes": [
+        "Enviar caminhão em pátio - Manobra cheia"
+      ],
+      "examples": [
+        [
+          "ZIG3P,4",
+          "Enviar caminhão em pátio - Manobra cheia",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P,5",
+      "sheets": [
+        "CAMINHAO"
+      ],
+      "funcoes": [
+        "Enviar caminhão em pátio - Manobra vazia"
+      ],
+      "examples": [
+        [
+          "ZIG3P,5",
+          "Enviar caminhão em pátio - Manobra vazia",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P,7",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG3P,7"
+      ],
+      "funcoes": [
+        "7",
+        "Rota via Zigbee"
+      ],
+      "examples": [
+        [
+          "ZIG3P,7",
+          "Rota via Zigbee",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3P,7"
+        ],
+        [
+          "1",
+          "ZIG3P,7",
+          "7",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P,7 - Rota via Zigbee",
+      "sheets": [
+        "ZIG3P,7"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3P,7 - Rota via Zigbee"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P,9",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG3P,9"
+      ],
+      "funcoes": [
+        "7",
+        "Enviar caminhão em mesa"
+      ],
+      "examples": [
+        [
+          "ZIG3P,9",
+          "Enviar caminhão em mesa",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3P,9"
+        ],
+        [
+          "1",
+          "ZIG3P,9",
+          "7",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3P,9 - Enviar caminhão em mesa",
+      "sheets": [
+        "ZIG3P,9"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3P,9 - Enviar caminhão em mesa"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3R",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG3R"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar a resposta 3R"
+      ],
+      "examples": [
+        [
+          "ZIG3R",
+          "Enviar a resposta 3R",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG3R"
+        ],
+        [
+          "1",
+          "ZIG3R",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3R - Enviar a resposta 3R",
+      "sheets": [
+        "ZIG3R"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG3R - Enviar a resposta 3R"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG3T",
+      "sheets": [
+        "CAMINHAO"
+      ],
+      "funcoes": [
+        "Enviar comunicação balança de entrada"
+      ],
+      "examples": [
+        [
+          "ZIG3T",
+          "Enviar comunicação balança de entrada",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG42",
+      "sheets": [
+        "TPL",
+        "TRANSBORDO",
+        "ZIG42",
+        "ZIG42 TPL"
+      ],
+      "funcoes": [
+        "5",
+        "Mandar as carretas para caminhão",
+        "Mandar carretas para caminhão"
+      ],
+      "examples": [
+        [
+          "ZIG42",
+          "Mandar as carretas para caminhão",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG42"
+        ],
+        [
+          "1",
+          "ZIG42",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG42 - Mandar carretas para caminhão",
+      "sheets": [
+        "ZIG42",
+        "ZIG42 TPL"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG42 - Mandar carretas para caminhão"
+        ],
+        [
+          "ZIG42 - Mandar carretas para caminhão"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG50",
+      "sheets": [
+        "COMBOIO",
+        "ZIG50"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar aceitação do cliente"
+      ],
+      "examples": [
+        [
+          "ZIG50",
+          "Enviar aceitação do cliente",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG50"
+        ],
+        [
+          "1",
+          "ZIG50",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG50 - Enviar aceitação do cliente",
+      "sheets": [
+        "ZIG50"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG50 - Enviar aceitação do cliente"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG51",
+      "sheets": [
+        "COMBOIO",
+        "ZIG51"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar validação do cliente/tag tanque"
+      ],
+      "examples": [
+        [
+          "ZIG51",
+          "Enviar validação do cliente/tag tanque",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG51"
+        ],
+        [
+          "1",
+          "ZIG51",
+          "5",
+          "Trama inicial (Cabeçalho)",
+          "→",
+          "Não Usado - Após o envio, aparece a mensagem \"Validando abastecimento em tag tanque\". - TAG TANQUE"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG51 - Enviar validação do cliente/tag tanque",
+      "sheets": [
+        "ZIG51"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG51 - Enviar validação do cliente/tag tanque"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG52",
+      "sheets": [
+        "COMBOIO",
+        "ZIG52"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar término do cliente"
+      ],
+      "examples": [
+        [
+          "ZIG52",
+          "Enviar término do cliente",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG52"
+        ],
+        [
+          "1",
+          "ZIG52",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG52 - Enviar término do cliente",
+      "sheets": [
+        "ZIG52"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG52 - Enviar término do cliente"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG53",
+      "sheets": [
+        "COMBOIO",
+        "ZIG53"
+      ],
+      "funcoes": [
+        "5",
+        "Pedir cliente"
+      ],
+      "examples": [
+        [
+          "ZIG53",
+          "Pedir cliente",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG53"
+        ],
+        [
+          "1",
+          "ZIG53",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG53 - Pedir cliente",
+      "sheets": [
+        "ZIG53"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG53 - Pedir cliente"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG54",
+      "sheets": [
+        "LÍDER",
+        "TPL",
+        "ZIG54",
+        "ZIG54 LI"
+      ],
+      "funcoes": [
+        "5",
+        "Perguntar a Caminhão Insumo",
+        "Perguntar a caminhão insumo"
+      ],
+      "examples": [
+        [
+          "ZIG54",
+          "Perguntar a Caminhão Insumo",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG54"
+        ],
+        [
+          "1",
+          "ZIG54",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG54 - Perguntar a Caminhão Insumo",
+      "sheets": [
+        "ZIG54"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG54 - Perguntar a Caminhão Insumo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG54 - Perguntar a caminhão insumo",
+      "sheets": [
+        "ZIG54 LI"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG54 - Perguntar a caminhão insumo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG55",
+      "sheets": [
+        "COMBOIO",
+        "ZIG55"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar término do cliente - APONTPARADACLIENTE ativo"
+      ],
+      "examples": [
+        [
+          "ZIG55",
+          "Enviar término do cliente - APONTPARADACLIENTE ativo",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG55"
+        ],
+        [
+          "1",
+          "ZIG55",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG55 - Enviar término do cliente",
+      "sheets": [
+        "ZIG55"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG55 - Enviar término do cliente"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG64",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG64"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar comunicação balança de entrada com escravo"
+      ],
+      "examples": [
+        [
+          "ZIG64",
+          "Enviar comunicação balança de entrada com escravo",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIG64"
+        ],
+        [
+          "1",
+          "ZIG64",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG64 - Enviar comunicação balança de entrada com escravo",
+      "sheets": [
+        "ZIG64"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG64 - Enviar comunicação balança de entrada com escravo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG65",
+      "sheets": [
+        "CAMINHAO"
+      ],
+      "funcoes": [
+        "Enviar comunicação balança de saída com escravo"
+      ],
+      "examples": [
+        [
+          "ZIG65",
+          "Enviar comunicação balança de saída com escravo",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG65 - Enviar comunicação balança de saída com escravo",
+      "sheets": [
+        "ZIG65.66"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIG65 - Enviar comunicação balança de saída com escravo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG65/ZIG66",
+      "sheets": [
+        "ZIG65.66"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "VOLTAR",
+          "ZIG65/ZIG66"
+        ]
+      ]
+    },
+    {
+      "command": "ZIG66",
+      "sheets": [
+        "CAMINHAO",
+        "ZIG65.66"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar comunicação balança de saída com escravo"
+      ],
+      "examples": [
+        [
+          "ZIG66",
+          "Enviar comunicação balança de saída com escravo",
+          "Mais detalhes"
+        ],
+        [
+          "1",
+          "ZIG66",
+          "5",
+          "Trama inicial (Cabeçalho)",
+          "→",
+          "Se tipo de saída for 5, é ZIG65. Senão, é ZIG66."
+        ]
+      ]
+    },
+    {
+      "command": "ZIGB3",
+      "sheets": [
+        "CAMINHAO",
+        "COLHEDORA",
+        "COMBOIO",
+        "LÍDER",
+        "TPL",
+        "TRANSBORDO",
+        "ZIGB3",
+        "ZIGB3 CA",
+        "ZIGB3 CO",
+        "ZIGB3 LI",
+        "ZIGB3 TB",
+        "ZIGB3 TPL"
+      ],
+      "funcoes": [
+        "5",
+        "Responder OK - Solinfnet"
+      ],
+      "examples": [
+        [
+          "ZIGB3",
+          "Responder OK - Solinfnet",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGB3"
+        ],
+        [
+          "1",
+          "ZIGB3",
+          "5",
+          "Trama inicial (Cabeçalho)",
+          "ZIGB3"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGB3 - Responder OK - Solinfnet",
+      "sheets": [
+        "ZIGB3",
+        "ZIGB3 CA",
+        "ZIGB3 CO",
+        "ZIGB3 LI",
+        "ZIGB3 TB",
+        "ZIGB3 TPL"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGB3 - Responder OK - Solinfnet"
+        ],
+        [
+          "ZIGB3 - Responder OK - Solinfnet"
+        ],
+        [
+          "ZIGB3 - Responder OK - Solinfnet"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGBEE - BATE VOLTA",
+      "sheets": [
+        "CAMINHAO",
+        "TRANSBORDO"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGBEE - BATE VOLTA"
+        ],
+        [
+          "ZIGBEE - BATE VOLTA"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGBEE - CCT",
+      "sheets": [
+        "TPL"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGBEE - CCT"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGBEE - CCT MADEIRA",
+      "sheets": [
+        "TPL"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGBEE - CCT MADEIRA"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGBEE - FILA",
+      "sheets": [
+        "COLHEDORA",
+        "TRANSBORDO"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGBEE - FILA"
+        ],
+        [
+          "ZIGBEE - FILA"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGBEE - FUT PLANTIO",
+      "sheets": [
+        "TPL"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGBEE - FUT PLANTIO"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGBEE - LÍDER",
+      "sheets": [
+        "ZIL'S"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGBEE - LÍDER"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGBEE - PLANTIO",
+      "sheets": [
+        "TPL",
+        "TRANSBORDO"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGBEE - PLANTIO"
+        ],
+        [
+          "ZIGBEE - PLANTIO"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGBEE - RÁDIO",
+      "sheets": [
+        "CAMINHAO",
+        "COLHEDORA",
+        "TPL",
+        "TRANSBORDO"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGBEE - RÁDIO"
+        ],
+        [
+          "ZIGBEE - RÁDIO"
+        ],
+        [
+          "ZIGBEE - RÁDIO"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGBEE - VINHAÇA",
+      "sheets": [
+        "TPL"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGBEE - VINHAÇA"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGBEE - VIZINHO",
+      "sheets": [
+        "ZIL'S"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGBEE - VIZINHO"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGBEE - ÓLEO",
+      "sheets": [
+        "COMBOIO"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGBEE - ÓLEO"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGcf,1",
+      "sheets": [
+        "COLHEDORA",
+        "ZIGcf,1"
+      ],
+      "funcoes": [
+        "7",
+        "Enviar resposta CF"
+      ],
+      "examples": [
+        [
+          "ZIGcf,1",
+          "Enviar resposta CF",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGcf,1"
+        ],
+        [
+          "1",
+          "ZIGcf,1",
+          "7",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGcf,1 - Enviar resposta CF",
+      "sheets": [
+        "ZIGcf,1"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGcf,1 - Enviar resposta CF"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGcf,2",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIGcf,2,"
+      ],
+      "funcoes": [
+        "7",
+        "Enviar resposta CF"
+      ],
+      "examples": [
+        [
+          "ZIGcf,2",
+          "Enviar resposta CF",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGcf,2"
+        ],
+        [
+          "1",
+          "ZIGcf,2",
+          "7",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGcf,2 - Enviar resposta CF",
+      "sheets": [
+        "ZIGcf,2,"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGcf,2 - Enviar resposta CF"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGCL",
+      "sheets": [
+        "CAMINHAO",
+        "TRANSBORDO",
+        "ZIGCL",
+        "ZIGCL CA"
+      ],
+      "funcoes": [
+        "5",
+        "CLEANER: aviso caminhao saindo"
+      ],
+      "examples": [
+        [
+          "ZIGCL",
+          "CLEANER: aviso caminhao saindo",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGCL"
+        ],
+        [
+          "1",
+          "ZIGCL",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGCL: Envia para Cleaner despois de passar de F para D",
+      "sheets": [
+        "ZIGCL",
+        "ZIGCL CA"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGCL: Envia para Cleaner despois de passar de F para D"
+        ],
+        [
+          "ZIGCL: Envia para Cleaner despois de passar de F para D"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGFC",
+      "sheets": [
+        "CAMINHAO",
+        "TPL",
+        "ZIGFC",
+        "ZIGFC CA"
+      ],
+      "funcoes": [
+        "5",
+        "Solicitar informação sobre o ponto de carregamento",
+        "ZB - Fertirrigação Ponto Carregamento"
+      ],
+      "examples": [
+        [
+          "ZIGFC",
+          "ZB - Fertirrigação Ponto Carregamento",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGFC"
+        ],
+        [
+          "1",
+          "ZIGFC",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGFC - Solicitar informação sobre o ponto de carregamento",
+      "sheets": [
+        "ZIGFC CA"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGFC - Solicitar informação sobre o ponto de carregamento"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGFC - ZB Fertirrigação Ponto Carregamento",
+      "sheets": [
+        "ZIGFC"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGFC - ZB Fertirrigação Ponto Carregamento"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGMB",
+      "sheets": [
+        "TPL",
+        "ZIGMB"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar dados de MotoBomba"
+      ],
+      "examples": [
+        [
+          "ZIGMB",
+          "Enviar dados de MotoBomba",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGMB"
+        ],
+        [
+          "1",
+          "ZIGMB",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGMB - Enviar dados de MotoBomba",
+      "sheets": [
+        "ZIGMB"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGMB - Enviar dados de MotoBomba"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGOF",
+      "sheets": [
+        "COLHEDORA",
+        "ZIGOF"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar o estado de FUT"
+      ],
+      "examples": [
+        [
+          "ZIGOF",
+          "Enviar o estado de FUT",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGOF"
+        ],
+        [
+          "1",
+          "ZIGOF",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGOF - Enviar o estado de FUT",
+      "sheets": [
+        "ZIGOF"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGOF - Enviar o estado de FUT"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGOK",
+      "sheets": [
+        "COMBOIO",
+        "ZIGOK"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar OK pelo ZB sobre óleo"
+      ],
+      "examples": [
+        [
+          "ZIGOK",
+          "Enviar OK pelo ZB sobre óleo",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGOK"
+        ],
+        [
+          "1",
+          "ZIGOK",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGOK - Enviar OK pelo ZB sobre óleo",
+      "sheets": [
+        "ZIGOK"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGOK - Enviar OK pelo ZB sobre óleo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGPV,0",
+      "sheets": [
+        "TPL",
+        "ZIGPV,0"
+      ],
+      "funcoes": [
+        "7",
+        "ZB - Pareamento do Pivo Master"
+      ],
+      "examples": [
+        [
+          "ZIGPV,0",
+          "ZB - Pareamento do Pivo Master",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGPV,0"
+        ],
+        [
+          "1",
+          "ZIGPV,0",
+          "7",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGPV,0 - Pareamento do Pivo Master",
+      "sheets": [
+        "ZIGPV,0"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGPV,0 - Pareamento do Pivo Master"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGPV,1",
+      "sheets": [
+        "TPL",
+        "ZIGPV,1"
+      ],
+      "funcoes": [
+        "7",
+        "ZB - Informações do Pivo"
+      ],
+      "examples": [
+        [
+          "ZIGPV,1",
+          "ZB - Informações do Pivo",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGPV,1"
+        ],
+        [
+          "1",
+          "ZIGPV,1",
+          "7",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGPV,1 - Informações do Pivo",
+      "sheets": [
+        "ZIGPV,1"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGPV,1 - Informações do Pivo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGr0",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIGr0"
+      ],
+      "funcoes": [
+        "5",
+        "Fazer ZIG20 Plantio"
+      ],
+      "examples": [
+        [
+          "ZIGr0",
+          "Fazer ZIG20 Plantio",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGr0"
+        ],
+        [
+          "1",
+          "ZIGr0",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGr0 - Fazer ZIG20 - CDC Plantio",
+      "sheets": [
+        "ZIGr0"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGr0 - Fazer ZIG20 - CDC Plantio"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGr1",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIGr1"
+      ],
+      "funcoes": [
+        "5",
+        "Fazer ZIGr1 Plantio (2 transbordos)"
+      ],
+      "examples": [
+        [
+          "ZIGr1",
+          "Fazer ZIGr1 Plantio (2 transbordos)",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGr1"
+        ],
+        [
+          "1",
+          "ZIGr1",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGr1 - Fazer ZIGr1 - CDC Plantio (2 transbordos)",
+      "sheets": [
+        "ZIGr1"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGr1 - Fazer ZIGr1 - CDC Plantio (2 transbordos)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGr3",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIGr3"
+      ],
+      "funcoes": [
+        "5",
+        "Fazer ZIGr3 Plantio (2 transbordos)"
+      ],
+      "examples": [
+        [
+          "ZIGr3",
+          "Fazer ZIGr3 Plantio (2 transbordos)",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGr3"
+        ],
+        [
+          "1",
+          "ZIGr3",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGr3 - Fazer ZIGr3 - CDC Plantio (2 transbordos)",
+      "sheets": [
+        "ZIGr3"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGr3 - Fazer ZIGr3 - CDC Plantio (2 transbordos)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGr4",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIGr4"
+      ],
+      "funcoes": [
+        "5",
+        "Fazer ZIG24 Plantio"
+      ],
+      "examples": [
+        [
+          "ZIGr4",
+          "Fazer ZIG24 Plantio",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGr4"
+        ],
+        [
+          "1",
+          "ZIGr4",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGr4 - Fazer ZIG24 - CDC Plantio",
+      "sheets": [
+        "ZIGr4"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGr4 - Fazer ZIG24 - CDC Plantio"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGr5",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIGr5"
+      ],
+      "funcoes": [
+        "5",
+        "Fazer ZIGr5 Plantio (3 transbordos)"
+      ],
+      "examples": [
+        [
+          "ZIGr5",
+          "Fazer ZIGr5 Plantio (3 transbordos)",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGr5"
+        ],
+        [
+          "1",
+          "ZIGr5",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGr5 - Fazer ZIGr5 - CDC Plantio (3 transbordos)",
+      "sheets": [
+        "ZIGr5"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGr5 - Fazer ZIGr5 - CDC Plantio (3 transbordos)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGr6",
+      "sheets": [
+        "TRANSBORDO",
+        "ZIGr6"
+      ],
+      "funcoes": [
+        "5",
+        "Fazer ZIGr6 Plantio (3 transbordos)"
+      ],
+      "examples": [
+        [
+          "ZIGr6",
+          "Fazer ZIGr6 Plantio (3 transbordos)",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGr6"
+        ],
+        [
+          "1",
+          "ZIGr6",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGr6 - Fazer ZIGr6 - CDC Plantio (3 transbordos)",
+      "sheets": [
+        "ZIGr6"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGr6 - Fazer ZIGr6 - CDC Plantio (3 transbordos)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGVE",
+      "sheets": [
+        "TPL",
+        "ZIGVE"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar o status de fertirrigação"
+      ],
+      "examples": [
+        [
+          "ZIGVE",
+          "Enviar o status de fertirrigação",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGVE"
+        ],
+        [
+          "1",
+          "ZIGVE",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGVE - Enviar o status de fertirrigação",
+      "sheets": [
+        "ZIGVE"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGVE - Enviar o status de fertirrigação"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGVF",
+      "sheets": [
+        "TPL",
+        "ZIGVF"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar o ID de fertirrigação"
+      ],
+      "examples": [
+        [
+          "ZIGVF",
+          "Enviar o ID de fertirrigação",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIGVF"
+        ],
+        [
+          "1",
+          "ZIGVF",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIGVF - Enviar o ID de fertirrigação",
+      "sheets": [
+        "ZIGVF"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIGVF - Enviar o ID de fertirrigação"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL01",
+      "sheets": [
+        "ZIL'S",
+        "ZIL01"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar \"Apontar as configurações de Líder\""
+      ],
+      "examples": [
+        [
+          "ZIL01",
+          "Enviar \"Apontar as configurações de Líder\"",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIL01"
+        ],
+        [
+          "1",
+          "ZIL01",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL01 - Enviar \"Apontar as configurações de Líder\"",
+      "sheets": [
+        "ZIL01"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL01 - Enviar \"Apontar as configurações de Líder\""
+        ]
+      ]
+    },
+    {
+      "command": "ZIL02",
+      "sheets": [
+        "ZIL'S",
+        "ZIL02"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar mensagem de Líder"
+      ],
+      "examples": [
+        [
+          "ZIL02",
+          "Enviar mensagem de Líder",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIL02"
+        ],
+        [
+          "1",
+          "ZIL02",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL02 - Enviar mensagem de Líder",
+      "sheets": [
+        "ZIL02"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL02 - Enviar mensagem de Líder"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL03",
+      "sheets": [
+        "ZIL'S",
+        "ZIL03"
+      ],
+      "funcoes": [
+        "5",
+        "Atualizar Líder"
+      ],
+      "examples": [
+        [
+          "ZIL03",
+          "Atualizar Líder",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIL03"
+        ],
+        [
+          "1",
+          "ZIL03",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL03 - Atualizar Líder",
+      "sheets": [
+        "ZIL03"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL03 - Atualizar Líder"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL04",
+      "sheets": [
+        "ZIL'S",
+        "ZIL04"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar dados de vizinhos"
+      ],
+      "examples": [
+        [
+          "ZIL04",
+          "Enviar dados de vizinhos",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIL04"
+        ],
+        [
+          "1",
+          "ZIL04",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL04 - Enviar vizinhos",
+      "sheets": [
+        "ZIL04"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL04 - Enviar vizinhos"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL05",
+      "sheets": [
+        "ZIL'S",
+        "ZIL05"
+      ],
+      "funcoes": [
+        "5",
+        "Atualizar Líder Geral"
+      ],
+      "examples": [
+        [
+          "ZIL05",
+          "Atualizar Líder Geral",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIL05"
+        ],
+        [
+          "1",
+          "ZIL05",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL05 - Atualizar Líder Geral",
+      "sheets": [
+        "ZIL05"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL05 - Atualizar Líder Geral"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL06",
+      "sheets": [
+        "ZIL'S",
+        "ZIL06"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar OS de líder entre líderes"
+      ],
+      "examples": [
+        [
+          "ZIL06",
+          "Enviar OS de líder entre líderes",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIL06"
+        ],
+        [
+          "1",
+          "ZIL06",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL06 - Enviar OS de líder entre líderes",
+      "sheets": [
+        "ZIL06"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL06 - Enviar OS de líder entre líderes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL10",
+      "sheets": [
+        "ZIL10"
+      ],
+      "funcoes": [
+        "5"
+      ],
+      "examples": [
+        [
+          "1",
+          "ZIL10",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL10 - Enviar \"Monitoramento Líder\"",
+      "sheets": [
+        "ZIL11"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL10 - Enviar \"Monitoramento Líder\"",
+          "Exemplo do comando: ZIL11,123456,12345,,1155200,1234567890,,E,12345678,,120,2000,100,80,0.000,70,27,100,1111,,,22.78416,49.45392,1020320,1,,2,0,1234567,1234578,1,22.78416,49.45392,95,0A"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL10 - Enviar \"Sincroniza Líder\"",
+      "sheets": [
+        "ZIL10"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL10 - Enviar \"Sincroniza Líder\""
+        ]
+      ]
+    },
+    {
+      "command": "ZIL10/ ZIL00 (TPL, COLHEDORA, TRANSBORDO)",
+      "sheets": [
+        "ZIL10"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "VOLTAR",
+          "ZIL10/ ZIL00 (TPL, COLHEDORA, TRANSBORDO)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL10/ZIL00",
+      "sheets": [
+        "ZIL'S"
+      ],
+      "funcoes": [
+        "Enviar \"Sincroniza Líder\""
+      ],
+      "examples": [
+        [
+          "ZIL10/ZIL00",
+          "Enviar \"Sincroniza Líder\"",
+          "Mais detalhes"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL11",
+      "sheets": [
+        "ZIL'S",
+        "ZIL11"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar \"Monitoramento Líder\""
+      ],
+      "examples": [
+        [
+          "ZIL11",
+          "Enviar \"Monitoramento Líder\"",
+          "Mais detalhes"
+        ],
+        [
+          "1",
+          "ZIL11",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ],
+        [
+          "1",
+          "ZIL11",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL11 (COLHEDORA)",
+      "sheets": [
+        "ZIL11"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL11 (COLHEDORA)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL11 (TPL)",
+      "sheets": [
+        "ZIL11"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "VOLTAR",
+          "ZIL11 (TPL)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL11 (TRANSBORDO)",
+      "sheets": [
+        "ZIL11"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL11 (TRANSBORDO)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL11 - Enviar \"Monitoramento Líder\"",
+      "sheets": [
+        "ZIL11"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL11 - Enviar \"Monitoramento Líder\"",
+          "Exemplo do comando: ZIL11,123456,12345,110,1155200,1234567890,234567,E,12345678,127450,120,2000,100,80,0.000,70,27,100,1111,0011,1100,22.78416,49.45392,1020320,1,500,0A"
+        ],
+        [
+          "ZIL11 - Enviar \"Monitoramento Líder\"",
+          "Exemplo do comando: ZIL11,123456,12345,,1155200,1234567890,,E,12345678,,120,2000,100,80,0.000,70,27,100,1111,,,22.78416,49.45392,1020320,1,80,2,0,1234567,1234578,,,,0,2000,,95,0A"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL12",
+      "sheets": [
+        "ZIL'S",
+        "ZIL12"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar dados do vizinho"
+      ],
+      "examples": [
+        [
+          "ZIL12",
+          "Enviar dados do vizinho",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIL12"
+        ],
+        [
+          "1",
+          "ZIL12",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL12 - Enviar dados do vizinho",
+      "sheets": [
+        "ZIL12"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL12 - Enviar dados do vizinho"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL13",
+      "sheets": [
+        "ZIL'S",
+        "ZIL13"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar \"ALICE - Líder\""
+      ],
+      "examples": [
+        [
+          "ZIL13",
+          "Enviar \"ALICE - Líder\"",
+          "Mais detalhes"
+        ],
+        [
+          "1",
+          "ZIL13",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ],
+        [
+          "1",
+          "ZIL13",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL13 (COLHEDORA, TRANSBORDO)",
+      "sheets": [
+        "ZIL13"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL13 (COLHEDORA, TRANSBORDO)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL13 (TPL)",
+      "sheets": [
+        "ZIL13"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "VOLTAR",
+          "ZIL13 (TPL)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL13 - Enviar \"ALICE - Líder\"",
+      "sheets": [
+        "ZIL13"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL13 - Enviar \"ALICE - Líder\""
+        ],
+        [
+          "ZIL13 - Enviar \"ALICE - Líder\""
+        ]
+      ]
+    },
+    {
+      "command": "ZIL14",
+      "sheets": [
+        "ZIL'S",
+        "ZIL14"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar \"Alarme SGPA - Líder\""
+      ],
+      "examples": [
+        [
+          "ZIL14",
+          "Enviar \"Alarme SGPA - Líder\"",
+          "Mais detalhes"
+        ],
+        [
+          "1",
+          "ZIL14",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL14 (TPL, COLHEDORA, TRANSBORDO)",
+      "sheets": [
+        "ZIL14"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "VOLTAR",
+          "ZIL14 (TPL, COLHEDORA, TRANSBORDO)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL14 - Enviar \"Alarmes SGPA - Líder\"",
+      "sheets": [
+        "ZIL14"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL14 - Enviar \"Alarmes SGPA - Líder\""
+        ]
+      ]
+    },
+    {
+      "command": "ZIL15",
+      "sheets": [
+        "ZIL'S",
+        "ZIL15"
+      ],
+      "funcoes": [
+        "5",
+        "Sincronizar os dados do vizinho"
+      ],
+      "examples": [
+        [
+          "ZIL15",
+          "Sincronizar os dados do vizinho",
+          "Mais detalhes"
+        ],
+        [
+          "1",
+          "ZIL15",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ],
+        [
+          "1",
+          "ZIL15",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL15 (TPL)",
+      "sheets": [
+        "ZIL15"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "VOLTAR",
+          "ZIL15 (TPL)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL15 (TRANSBORDO)",
+      "sheets": [
+        "ZIL15"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL15 (TRANSBORDO)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL15 - Enviar \"Ciclo - Líder\"",
+      "sheets": [
+        "ZIL15"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL15 - Enviar \"Ciclo - Líder\""
+        ]
+      ]
+    },
+    {
+      "command": "ZIL15 - Sincronizar os dados do vizinho",
+      "sheets": [
+        "ZIL15"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL15 - Sincronizar os dados do vizinho"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL15,FROTA,1,FROTASINC,,cs",
+      "sheets": [
+        "ZIL15"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL15,FROTA,1,FROTASINC,,cs"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL16",
+      "sheets": [
+        "ZIL'S",
+        "ZIL16"
+      ],
+      "funcoes": [
+        "5",
+        "Responder a sincronização do vizinho"
+      ],
+      "examples": [
+        [
+          "ZIL16",
+          "Responder a sincronização do vizinho",
+          "Mais detalhes"
+        ],
+        [
+          "1",
+          "ZIL16",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL16 (TPL)",
+      "sheets": [
+        "ZIL16"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "VOLTAR",
+          "ZIL16 (TPL)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL16 - Responder a sincronização do vizinho",
+      "sheets": [
+        "ZIL16"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL16 - Responder a sincronização do vizinho"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL17",
+      "sheets": [
+        "ZIL'S",
+        "ZIL17"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar \"Mensagem - Líder\""
+      ],
+      "examples": [
+        [
+          "ZIL17",
+          "Enviar \"Mensagem - Líder\"",
+          "Mais detalhes"
+        ],
+        [
+          "1",
+          "ZIL17",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL17 (TPL, COLHEDORA, TRANSBORDO)",
+      "sheets": [
+        "ZIL17"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "VOLTAR",
+          "ZIL17 (TPL, COLHEDORA, TRANSBORDO)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIL17 - Enviar \"Mensagem - Líder\"",
+      "sheets": [
+        "ZIL17"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIL17 - Enviar \"Mensagem - Líder\""
+        ]
+      ]
+    },
+    {
+      "command": "ZIP10",
+      "sheets": [
+        "LÍDER",
+        "TPL",
+        "ZIP10",
+        "ZIP1O LI"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar ZB efetivo Palha"
+      ],
+      "examples": [
+        [
+          "ZIP10",
+          "Enviar ZB efetivo Palha",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIP10"
+        ],
+        [
+          "1",
+          "ZIP10",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIP10 - Enviar ZB efetivo Palha",
+      "sheets": [
+        "ZIP10",
+        "ZIP1O LI"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIP10 - Enviar ZB efetivo Palha"
+        ],
+        [
+          "ZIP10 - Enviar ZB efetivo Palha"
+        ]
+      ]
+    },
+    {
+      "command": "ZIP14",
+      "sheets": [
+        "TPL",
+        "ZIP14"
+      ],
+      "funcoes": [
+        "5",
+        "Chamar transbordo"
+      ],
+      "examples": [
+        [
+          "ZIP14",
+          "Chamar transbordo",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIP14"
+        ],
+        [
+          "1",
+          "ZIP14",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIP14 - Chamar transbordo",
+      "sheets": [
+        "ZIP14"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIP14 - Chamar transbordo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIP16",
+      "sheets": [
+        "TPL",
+        "ZIP16"
+      ],
+      "funcoes": [
+        "5",
+        "Enviar aceitação de transbordo"
+      ],
+      "examples": [
+        [
+          "ZIP16",
+          "Enviar aceitação de transbordo",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIP16"
+        ],
+        [
+          "1",
+          "ZIP16",
+          "5",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIP16 - Enviar aceitação de transbordo",
+      "sheets": [
+        "ZIP16"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIP16 - Enviar aceitação de transbordo"
+        ]
+      ]
+    },
+    {
+      "command": "ZIT12",
+      "sheets": [
+        "TPL",
+        "ZIT12"
+      ],
+      "funcoes": [
+        "Enviar ZB Basculhando Colheitadeira - Transbordo (tipoefetivo = 32)"
+      ],
+      "examples": [
+        [
+          "ZIT12",
+          "Enviar ZB Basculhando Colheitadeira - Transbordo (tipoefetivo = 32)",
+          "Mais detalhes"
+        ],
+        [
+          "VOLTAR",
+          "ZIT12"
+        ],
+        [
+          "1",
+          "ZIT12",
+          "Trama inicial (Cabeçalho)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIT12 - Enviar ZB Basculhando Colheitadeira - Transbordo (tipoefetivo = 32)",
+      "sheets": [
+        "ZIT12"
+      ],
+      "funcoes": [],
+      "examples": [
+        [
+          "ZIT12 - Enviar ZB Basculhando Colheitadeira - Transbordo (tipoefetivo = 32)"
+        ]
+      ]
+    },
+    {
+      "command": "ZIV22",
+      "sheets": [
+        "TPL"
+      ],
+      "funcoes": [
+        "Enviar ZB efetivo Madeira - CCTVINHACA"
+      ],
+      "examples": [
+        [
+          "ZIV22",
+          "Enviar ZB efetivo Madeira - CCTVINHACA",
+          "Mais detalhes"
+        ]
+      ]
+    }
+  ]
+}

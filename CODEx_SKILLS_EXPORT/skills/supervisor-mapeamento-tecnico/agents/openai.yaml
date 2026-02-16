@@ -1,0 +1,4 @@
+interface:
+  display_name: "Supervisor Technical Mapper"
+  short_description: "Mapeamento tecnico e funcional do Supervisor App"
+  default_prompt: "Use $supervisor-mapeamento-tecnico para analisar protocolo ZIG/XBee, fluxo funcional e riscos tecnicos do Supervisor App."

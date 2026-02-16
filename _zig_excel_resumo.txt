@@ -1,0 +1,1104 @@
+Excel: C:\Users\GustavoMotaTeixeira\Desktop\Supervisor\Descrição Comunicação M2M.xlsx
+Sheets: 166
+Commands: 284
+
+[ZIC10]
+  - fun??o: 5
+  - fun??o: Responder caminhão construção
+  - sheets: LÍDER, TPL, ZIC10, ZIC10 LI
+
+[ZIC10 - Responder caminhão construção]
+  - sheets: ZIC10, ZIC10 LI
+
+[ZIC11]
+  - fun??o: 5
+  - fun??o: Enviar ZB Caminhão
+  - sheets: LÍDER, TPL, ZIC11, ZIC11 LI
+
+[ZIC11 - Enviar ZB Caminhão]
+  - sheets: ZIC11, ZIC11 LI
+
+[ZIC12]
+  - fun??o: 5
+  - fun??o: Enviar ZB Basculhando Colheitadeira
+  - sheets: TPL, ZIC12
+
+[ZIC12 - Enviar ZB Basculando Colheitadeira]
+  - sheets: ZIC12
+
+[ZIC12/ZIT12]
+  - sheets: ZIC12
+
+[ZIE20]
+  - fun??o: 5
+  - fun??o: Fazer ZIG20 para kijos CCT Nuvem - CLEANER
+  - sheets: TPL, ZIE20
+
+[ZIE20 - Faz ZIG20 para kijos CCT - CLEANER]
+  - sheets: ZIE20
+
+[ZIE22]
+  - fun??o: Enviar ZB efetivo Madeira - CLEANER
+  - sheets: TPL
+
+[ZIE22/ZIG22/ZIV22]
+  - sheets: ZIE22
+
+[ZIE2H]
+  - fun??o: Enviar ZIG por QrCode - CLEANER
+  - sheets: TPL, ZIE2H
+
+[ZIE2H - Enviar ZIG por QR Code - CLEANER]
+  - sheets: ZIE2H
+
+[ZIG10]
+  - fun??o: 5
+  - fun??o: Enviar ZIG10
+  - fun??o: Enviar efetivo
+  - sheets: COLHEDORA, TPL, ZIG10, ZIG10 TPL
+
+[ZIG10 - Enviar efetivo]
+  - sheets: ZIG10
+
+[ZIG10 - Enviar ZIG10]
+  - sheets: ZIG10 TPL
+
+[ZIG13]
+  - fun??o: 5
+  - fun??o: Enviar manobra
+  - sheets: COLHEDORA, TPL, ZIG13, ZIG13 TPL
+
+[ZIG13 - Enviar manobra]
+  - sheets: ZIG13, ZIG13 TPL
+
+[ZIG14]
+  - fun??o: Pedir transbordo (Se BQFila for 1)
+  - sheets: COLHEDORA
+
+[ZIG14/ZIG19]
+  - fun??o: 5
+  - sheets: ZIG14
+
+[ZIG14/ZIG19 - Pedir transbordo]
+  - sheets: ZIG14
+
+[ZIG15]
+  - fun??o: 5
+  - fun??o: Enviar ZB efetivo
+  - sheets: LÍDER, TPL, ZIG15, ZIG15 LI
+
+[ZIG15 - Enviar ZB efetivo]
+  - sheets: ZIG15, ZIG15 LI
+
+[ZIG16]
+  - fun??o: 5
+  - fun??o: Aceitar transbordo
+  - sheets: COLHEDORA, ZIG16
+
+[ZIG16 - Aceitar transbordo]
+  - sheets: ZIG16
+
+[ZIG17]
+  - fun??o: 5
+  - fun??o: Guia Trator
+  - sheets: COLHEDORA, ZIG17
+
+[ZIG17 - Guia Trator]
+  - sheets: ZIG17
+
+[ZIG18]
+  - fun??o: Enviar informações de trator (Geral)
+  - sheets: COLHEDORA
+
+[ZIG18/ZIG1a]
+  - fun??o: 5
+  - sheets: ZIG18
+
+[ZIG18/ZIG1a - Enviar informações de trator]
+  - sheets: ZIG18
+
+[ZIG19]
+  - fun??o: Pedir transbordo (Se BQFila for 2)
+  - sheets: COLHEDORA
+
+[ZIG1a]
+  - fun??o: Enviar informações de trator (Mi trator)
+  - sheets: COLHEDORA
+
+[ZIG1C]
+  - fun??o: 5
+  - fun??o: Pedir comboio
+  - sheets: COLHEDORA, ZIG1C
+
+[ZIG1C - Pedir comboio]
+  - sheets: ZIG1C
+
+[ZIG1F]
+  - fun??o: 5
+  - fun??o: Enviar Parada
+  - sheets: COLHEDORA, ZIG1F
+
+[ZIG1F - Enviar Parada]
+  - sheets: ZIG1F
+
+[ZIG1L]
+  - fun??o: 5
+  - fun??o: Enviar "Desaloca Trator"
+  - sheets: COLHEDORA, ZIG1L
+
+[ZIG1L - Enviar "Desaloca Trator"]
+  - sheets: ZIG1L
+
+[ZIG1P]
+  - fun??o: 5
+  - fun??o: Enviar informações de transporte prancha
+  - sheets: COLHEDORA, ZIG1P
+
+[ZIG1P - Enviar informações de transporte prancha]
+  - sheets: ZIG1P
+
+[ZIG1Q]
+  - fun??o: 5
+  - fun??o: Enviar resposta Q
+  - sheets: COLHEDORA, ZIG1Q
+
+[ZIG1Q - Enviar resposta Q]
+  - sheets: ZIG1Q
+
+[ZIG1R]
+  - fun??o: 5
+  - fun??o: Enviar ZIG R
+  - sheets: COLHEDORA, ZIG1R
+
+[ZIG1R - Enviar ZIG R]
+  - sheets: ZIG1R
+
+[ZIG1T]
+  - fun??o: 5
+  - fun??o: Enviar informações de colhedora
+  - sheets: COLHEDORA, ZIG1T
+
+[ZIG1T - Enviar informações de colhedora]
+  - sheets: ZIG1T
+
+[ZIG1V]
+  - fun??o: 5
+  - fun??o: Enviar ZIG1V
+  - sheets: COLHEDORA, ZIG1V
+
+[ZIG1V - Enviar ZIG1V]
+  - sheets: ZIG1V
+
+[ZIG20]
+  - fun??o: 5
+  - fun??o: Fazer ZIG20 para kijos CCT Nuvem
+  - sheets: TPL, TRANSBORDO, ZIG20, ZIG20 TPL, ZIG23, ZIG24
+
+[ZIG20 - Faz ZIG20 para kijos CCT]
+  - sheets: ZIG20, ZIG20 TPL
+
+[ZIG21]
+  - fun??o: 5
+  - fun??o: Enviar ZIG21
+  - fun??o: Informar finalização de contingência
+  - sheets: TPL, TRANSBORDO, ZIG21, ZIG21 TPL
+
+[ZIG21 - Enviar ZIG21]
+  - sheets: ZIG21 TPL
+
+[ZIG21 - Informar finalização de contingência]
+  - sheets: ZIG21
+
+[ZIG22]
+  - fun??o: 5
+  - fun??o: Enviar ZB efetivo Madeira
+  - fun??o: Identificar a carreta
+  - sheets: TPL, TRANSBORDO, ZIE22, ZIG22
+
+[ZIG22 - Enviar ZB efetivo Madeira]
+  - sheets: ZIE22
+
+[ZIG22 - Identificar a carreta]
+  - sheets: ZIG22
+
+[ZIG23]
+  - fun??o: ZigCCT sem carreta, só com coordenadas
+  - sheets: TRANSBORDO, ZIG23
+
+[ZIG23 - ZigCCT sem carreta, só com coordenadas]
+  - sheets: ZIG23
+
+[ZIG24]
+  - fun??o: Fazer ZIG24 para kijos CCT Nuvem - Manual
+  - sheets: TRANSBORDO, ZIG24
+
+[ZIG24 - Faz ZIG24 para kijos CCT - Manual]
+  - sheets: ZIG24
+
+[ZIG25]
+  - fun??o: 5
+  - fun??o: Buscar coordenador
+  - sheets: TRANSBORDO, ZIG25
+
+[ZIG25 - Buscar coordenador]
+  - sheets: ZIG25
+
+[ZIG26]
+  - fun??o: 5
+  - fun??o: Enviar transbordo em fila
+  - sheets: TRANSBORDO, ZIG26
+
+[ZIG26 - Enviar transbordo em fila]
+  - sheets: ZIG26
+
+[ZIG27]
+  - fun??o: 5
+  - fun??o: Enviar CCT Madeira
+  - sheets: TPL, ZIG27
+
+[ZIG27 - Enviar CCT Madeira]
+  - sheets: ZIG27
+
+[ZIG29]
+  - fun??o: 5
+  - fun??o: Enviar "Sim" pra Colhedora
+  - sheets: TRANSBORDO, ZIG29
+
+[ZIG29 - Enviar "Sim" para Colhedora]
+  - sheets: ZIG29
+
+[ZIG2B]
+  - fun??o: 5
+  - fun??o: Enviar "Apagar fila'
+  - sheets: TRANSBORDO, ZIG2B
+
+[ZIG2B - Enviar "Apagar Fila"]
+  - sheets: ZIG2B
+
+[ZIG2C]
+  - fun??o: 5
+  - fun??o: Pedir comboio
+  - sheets: CAMINHAO, COMBOIO, LÍDER, TPL, TRANSBORDO, ZIG2C, ZIG2C CA, ZIG2C CO ...
+
+[ZIG2c]
+  - fun??o: 5
+  - fun??o: Mandar carretas para coordenador
+  - sheets: TRANSBORDO, ZIG2 c
+
+[ZIG2c - Mandar carretas para coordenador]
+  - sheets: ZIG2 c
+
+[ZIG2C - Pedir comboio]
+  - sheets: ZIG2C, ZIG2C CA, ZIG2C CO, ZIG2C LI, ZIG2C TPL
+
+[ZIG2D]
+  - fun??o: 5
+  - fun??o: Enviar desengate da cana inteira
+  - sheets: TRANSBORDO, ZIG2D
+
+[ZIG2D - Enviar desengate da cana inteira]
+  - sheets: ZIG2D
+
+[ZIG2f]
+  - fun??o: 5
+  - fun??o: Informar o tanque cheio para colhedora
+  - sheets: TRANSBORDO, ZIG2f
+
+[ZIG2F]
+  - fun??o: 5
+  - fun??o: Enviar Parada
+  - sheets: TRANSBORDO, ZIG2F TB
+
+[ZIG2F - Enviar Parada]
+  - sheets: ZIG2F TB
+
+[ZIG2f - Informar o tanque cheio para colhedora]
+  - sheets: ZIG2f
+
+[ZIG2G]
+  - fun??o: 5
+  - fun??o: Pedido da colhedora geral
+  - sheets: TRANSBORDO, ZIG2G
+
+[ZIG2G - Pedido da colhedora geral]
+  - sheets: ZIG2G
+
+[ZIG2H]
+  - fun??o: 5
+  - fun??o: Enviar ZIG2H por QR Code
+  - sheets: TRANSBORDO, ZIE2H, ZIG2H
+
+[ZIG2H - Enviar ZIG por QR Code]
+  - sheets: ZIG2H
+
+[ZIG2i]
+  - fun??o: 5
+  - fun??o: Mandar complementário
+  - sheets: TRANSBORDO, ZIG2i
+
+[ZIG2i - Mandar complementário]
+  - sheets: ZIG2i
+
+[ZIG2L]
+  - fun??o: 5
+  - fun??o: Enviar "Desaloca Trator"
+  - sheets: TRANSBORDO, ZIG2L
+
+[ZIG2L - Enviar "Desaloca Trator"]
+  - sheets: ZIG2L
+
+[ZIG2M]
+  - fun??o: 5
+  - fun??o: Monitoramento de dados - Tx (KIJOCICLO)
+  - fun??o: Monitoramento de dados - Tx (TxOutrasXtend)
+  - fun??o: Monitoramento de dados - Tx (TxXtend)
+  - sheets: CAMINHAO, COLHEDORA, COMBOIO, LÍDER, TPL, TRANSBORDO, ZIG2M, ZIG2M CA ...
+
+[ZIG2m]
+  - fun??o: 5
+  - fun??o: Enviar informações da colhedora
+  - sheets: TRANSBORDO, ZIG2m T B
+
+[ZIG2m - Enviar informações da colhedora]
+  - sheets: ZIG2m T B
+
+[ZIG2M - Monitoramento de dados de zigbee]
+  - sheets: ZIG2M, ZIG2M CA, ZIG2M CO, ZIG2M LI, ZIG2M TB, ZIG2M TPL
+
+[ZIG2N]
+  - fun??o: 5
+  - fun??o: Envia 2N
+  - sheets: TRANSBORDO, ZIG2N
+
+[ZIG2N - Enviar 2N]
+  - sheets: ZIG2N
+
+[ZIG2Q]
+  - fun??o: 5
+  - fun??o: Enviar resposta Q
+  - sheets: LÍDER, TPL, TRANSBORDO, ZIG2Q, ZIG2Q TPL, ZIGQ LI
+
+[ZIG2Q - Enviar resposta Q]
+  - sheets: ZIG2Q, ZIG2Q TPL, ZIGQ LI
+
+[ZIG2R]
+  - fun??o: 5
+  - fun??o: Enviar ZIG R
+  - sheets: TRANSBORDO, ZIG2R
+
+[ZIG2R - Enviar ZIG R]
+  - sheets: ZIG2R
+
+[ZIG2V]
+  - fun??o: 5
+  - fun??o: Desalocamento de colhedora
+  - sheets: TRANSBORDO, ZIG2V, ZIG2V,3, ZIG2V,3 CO, ZIG2V,3 LI, ZIG2V,3 TPL, ZIG2V,3,, ZIG2V,3, CA
+
+[ZIG2V - Desalocamento de colhedora]
+  - sheets: ZIG2V
+
+[ZIG2V,3]
+  - fun??o: Enviar motor de comboio
+  - sheets: CAMINHAO, COLHEDORA, COMBOIO, LÍDER, TPL, TRANSBORDO, ZIG2V,3, ZIG2V,3 CO ...
+
+[ZIG2V,3 - Enviar motor de comboio]
+  - sheets: ZIG2V,3, ZIG2V,3 CO, ZIG2V,3 LI, ZIG2V,3 TPL, ZIG2V,3,, ZIG2V,3, CA
+
+[ZIG30]
+  - fun??o: 5
+  - fun??o: Enviar ZIG30 - CCT grãos
+  - fun??o: Enviar ZIG30 - Plantio
+  - sheets: CAMINHAO, TPL, TRANSBORDO, ZIG3 d, ZIG30 - Plantio, ZIG30 CA, ZIG30 TB, ZIG30 TPL ...
+
+[ZIG30 - Enviar ZIG30 - CCT grãos]
+  - sheets: ZIG30 CA, ZIG30 TB
+
+[ZIG30 - Enviar ZIG30 - Plantio]
+  - sheets: ZIG30 - Plantio, ZIG30 TPL
+
+[ZIG33]
+  - fun??o: 5
+  - fun??o: Solicitação de envio de dados zb
+  - sheets: CAMINHAO, COLHEDORA, COMBOIO, LÍDER, TPL, TRANSBORDO, ZIG33, ZIG33 CA ...
+
+[ZIG33 - Solicitação de envio de dados zb]
+  - sheets: ZIG33, ZIG33 CA, ZIG33 CO, ZIG33 LI, ZIG33 TB, ZIG33 TPL
+
+[ZIG34]
+  - fun??o: 5
+  - fun??o: Enviar comunicação balança de entrada
+  - sheets: CAMINHAO, ZIG34
+
+[ZIG34 - Enviar comunicação de balança de entrada]
+  - sheets: ZIG34
+
+[ZIG34/ZIG35/ZIG3N/ZIG3T]
+  - sheets: ZIG34
+
+[ZIG35]
+  - fun??o: 5
+  - fun??o: Enviar comunicação balança de entrada - SGIB Secundário
+  - sheets: CAMINHAO, ZIG35
+
+[ZIG35 - Enviar comunicação de balança de saída]
+  - sheets: ZIG35
+
+[ZIG35*]
+  - fun??o: Enviar comunicação balança de saída - Manual
+  - sheets: CAMINHAO
+
+[ZIG35/ZIG36]
+  - sheets: ZIG35
+
+[ZIG36]
+  - fun??o: Enviar comunicação balança de saída - Automático
+  - sheets: CAMINHAO
+
+[ZIG37]
+  - fun??o: 5
+  - fun??o: Enviar desengate de carretas no campo
+  - sheets: CAMINHAO, ZIG37
+
+[ZIG37 - Enviar desengate de carretas no campo]
+  - sheets: ZIG37
+
+[ZIG38]
+  - fun??o: 5
+  - fun??o: Enviar engate de carretas no campo
+  - sheets: CAMINHAO, ZIG38
+
+[ZIG38 - Enviar engate de carretas no campo]
+  - sheets: ZIG38
+
+[ZIG3a]
+  - fun??o: 5
+  - fun??o: Buscar coordenador
+  - sheets: CAMINHAO, ZIG3a
+
+[ZIG3a - Buscar coordenador]
+  - sheets: ZIG3a
+
+[ZIG3b]
+  - fun??o: 5
+  - fun??o: Buscar tratores
+  - sheets: CAMINHAO, ZIG3b
+
+[ZIG3b - Buscar tratores]
+  - sheets: ZIG3b
+
+[ZIG3C]
+  - fun??o: 5
+  - fun??o: Enviar dados de deslocamento carregado
+  - sheets: CAMINHAO, ZIG3C
+
+[ZIG3C - Enviar dados de deslocamento carregando]
+  - sheets: ZIG3C
+
+[ZIG3d]
+  - fun??o: Enviar ZIG3d (Não usado)
+  - fun??o: Enviar desengate de tratores
+  - sheets: CAMINHAO, TRANSBORDO, ZIG3 d, ZIG3d
+
+[ZIG3d - Enviar desengate de tratores]
+  - sheets: ZIG3d
+
+[ZIG3d - Enviar ZIG3d]
+  - sheets: ZIG3 d
+
+[ZIG3e]
+  - fun??o: 5
+  - fun??o: Enviar engate de tratores
+  - sheets: CAMINHAO, ZIG3e
+
+[ZIG3e - Enviar engate de tratores]
+  - sheets: ZIG3e
+
+[ZIG3F]
+  - fun??o: 5
+  - fun??o: Enviar END
+  - sheets: CAMINHAO, ZIG3F
+
+[ZIG3F - Enviar END]
+  - sheets: ZIG3F
+
+[ZIG3H]
+  - fun??o: 5
+  - fun??o: Confirmar o transbordo que está com carreta QrCode
+  - fun??o: Enviar carreta QrCode a transbordo
+  - sheets: CAMINHAO, TPL, ZIG3H, ZIG3H CA
+
+[ZIG3H - Confirmar o transbordo que está com carreta QrCode]
+  - sheets: ZIG3H
+
+[ZIG3H - Enviar carreta QrCode a transbordo]
+  - sheets: ZIG3H CA
+
+[ZIG3i]
+  - fun??o: 5
+  - fun??o: Enviar dados das julietas que deixa em campo
+  - sheets: CAMINHAO, ZIG3i
+
+[ZIG3i - Enviar dados das julietas que deix em campo]
+  - sheets: ZIG3i
+
+[ZIG3K]
+  - fun??o: 5
+  - fun??o: Responder balança
+  - sheets: CAMINHAO, ZIG3K
+
+[ZIG3K - Responder balança]
+  - sheets: ZIG3K
+
+[ZIG3L]
+  - fun??o: 5
+  - fun??o: Enviar fila de balança
+  - sheets: CAMINHAO, ZIG3L
+
+[ZIG3L - Enviar fila de balança]
+  - sheets: ZIG3L
+
+[ZIG3M]
+  - fun??o: 5
+  - fun??o: Monitoramento de dados - Tx (TxXtend)
+  - fun??o: Monitoramento de dados - Tx (TxXtendOtras)
+  - sheets: CAMINHAO, ZIG3M
+
+[ZIG3M - Monitoramento de dados de zigbee]
+  - sheets: ZIG3M
+
+[ZIG3N]
+  - fun??o: Enviar comunicação balança de entrada - CCT Nuvem
+  - sheets: CAMINHAO
+
+[ZIG3P]
+  - sheets: ZIG3P
+
+[ZIG3P - Enviar caminhão em pátio]
+  - sheets: ZIG3P
+
+[ZIG3P,0]
+  - fun??o: 7
+  - fun??o: Enviar caminhão em pátio - Desengate normal
+  - sheets: CAMINHAO, ZIG3P
+
+[ZIG3P,1]
+  - fun??o: Enviar caminhão em pátio - Engate
+  - sheets: CAMINHAO
+
+[ZIG3P,10]
+  - fun??o: 8
+  - fun??o: Enviar caminhão em mesa - Entrada e Saída
+  - sheets: CAMINHAO, ZIG3P,10
+
+[ZIG3P,10 - Enviar caminhão em mesa - Entrada e Saída]
+  - sheets: ZIG3P,10
+
+[ZIG3P,11]
+  - fun??o: 8
+  - fun??o: Enviar caminhão em mesa - Carretas
+  - sheets: CAMINHAO, ZIG3P,11
+
+[ZIG3P,11 - Enviar caminhão em mesa - Carretas]
+  - sheets: ZIG3P,11
+
+[ZIG3P,2]
+  - fun??o: Enviar caminhão em pátio - Selecionar
+  - sheets: CAMINHAO
+
+[ZIG3P,3]
+  - fun??o: Enviar caminhão em pátio - Solicitar qual engata
+  - sheets: CAMINHAO
+
+[ZIG3P,4]
+  - fun??o: Enviar caminhão em pátio - Manobra cheia
+  - sheets: CAMINHAO
+
+[ZIG3P,5]
+  - fun??o: Enviar caminhão em pátio - Manobra vazia
+  - sheets: CAMINHAO
+
+[ZIG3P,7]
+  - fun??o: 7
+  - fun??o: Rota via Zigbee
+  - sheets: CAMINHAO, ZIG3P,7
+
+[ZIG3P,7 - Rota via Zigbee]
+  - sheets: ZIG3P,7
+
+[ZIG3P,9]
+  - fun??o: 7
+  - fun??o: Enviar caminhão em mesa
+  - sheets: CAMINHAO, ZIG3P,9
+
+[ZIG3P,9 - Enviar caminhão em mesa]
+  - sheets: ZIG3P,9
+
+[ZIG3R]
+  - fun??o: 5
+  - fun??o: Enviar a resposta 3R
+  - sheets: CAMINHAO, ZIG3R
+
+[ZIG3R - Enviar a resposta 3R]
+  - sheets: ZIG3R
+
+[ZIG3T]
+  - fun??o: Enviar comunicação balança de entrada
+  - sheets: CAMINHAO
+
+[ZIG42]
+  - fun??o: 5
+  - fun??o: Mandar as carretas para caminhão
+  - fun??o: Mandar carretas para caminhão
+  - sheets: TPL, TRANSBORDO, ZIG42, ZIG42 TPL
+
+[ZIG42 - Mandar carretas para caminhão]
+  - sheets: ZIG42, ZIG42 TPL
+
+[ZIG50]
+  - fun??o: 5
+  - fun??o: Enviar aceitação do cliente
+  - sheets: COMBOIO, ZIG50
+
+[ZIG50 - Enviar aceitação do cliente]
+  - sheets: ZIG50
+
+[ZIG51]
+  - fun??o: 5
+  - fun??o: Enviar validação do cliente/tag tanque
+  - sheets: COMBOIO, ZIG51
+
+[ZIG51 - Enviar validação do cliente/tag tanque]
+  - sheets: ZIG51
+
+[ZIG52]
+  - fun??o: 5
+  - fun??o: Enviar término do cliente
+  - sheets: COMBOIO, ZIG52
+
+[ZIG52 - Enviar término do cliente]
+  - sheets: ZIG52
+
+[ZIG53]
+  - fun??o: 5
+  - fun??o: Pedir cliente
+  - sheets: COMBOIO, ZIG53
+
+[ZIG53 - Pedir cliente]
+  - sheets: ZIG53
+
+[ZIG54]
+  - fun??o: 5
+  - fun??o: Perguntar a Caminhão Insumo
+  - fun??o: Perguntar a caminhão insumo
+  - sheets: LÍDER, TPL, ZIG54, ZIG54 LI
+
+[ZIG54 - Perguntar a Caminhão Insumo]
+  - sheets: ZIG54
+
+[ZIG54 - Perguntar a caminhão insumo]
+  - sheets: ZIG54 LI
+
+[ZIG55]
+  - fun??o: 5
+  - fun??o: Enviar término do cliente - APONTPARADACLIENTE ativo
+  - sheets: COMBOIO, ZIG55
+
+[ZIG55 - Enviar término do cliente]
+  - sheets: ZIG55
+
+[ZIG64]
+  - fun??o: 5
+  - fun??o: Enviar comunicação balança de entrada com escravo
+  - sheets: CAMINHAO, ZIG64
+
+[ZIG64 - Enviar comunicação balança de entrada com escravo]
+  - sheets: ZIG64
+
+[ZIG65]
+  - fun??o: Enviar comunicação balança de saída com escravo
+  - sheets: CAMINHAO
+
+[ZIG65 - Enviar comunicação balança de saída com escravo]
+  - sheets: ZIG65.66
+
+[ZIG65/ZIG66]
+  - sheets: ZIG65.66
+
+[ZIG66]
+  - fun??o: 5
+  - fun??o: Enviar comunicação balança de saída com escravo
+  - sheets: CAMINHAO, ZIG65.66
+
+[ZIGB3]
+  - fun??o: 5
+  - fun??o: Responder OK - Solinfnet
+  - sheets: CAMINHAO, COLHEDORA, COMBOIO, LÍDER, TPL, TRANSBORDO, ZIGB3, ZIGB3 CA ...
+
+[ZIGB3 - Responder OK - Solinfnet]
+  - sheets: ZIGB3, ZIGB3 CA, ZIGB3 CO, ZIGB3 LI, ZIGB3 TB, ZIGB3 TPL
+
+[ZIGBEE - BATE VOLTA]
+  - sheets: CAMINHAO, TRANSBORDO
+
+[ZIGBEE - CCT]
+  - sheets: TPL
+
+[ZIGBEE - CCT MADEIRA]
+  - sheets: TPL
+
+[ZIGBEE - FILA]
+  - sheets: COLHEDORA, TRANSBORDO
+
+[ZIGBEE - FUT PLANTIO]
+  - sheets: TPL
+
+[ZIGBEE - LÍDER]
+  - sheets: ZIL'S
+
+[ZIGBEE - PLANTIO]
+  - sheets: TPL, TRANSBORDO
+
+[ZIGBEE - RÁDIO]
+  - sheets: CAMINHAO, COLHEDORA, TPL, TRANSBORDO
+
+[ZIGBEE - VINHAÇA]
+  - sheets: TPL
+
+[ZIGBEE - VIZINHO]
+  - sheets: ZIL'S
+
+[ZIGBEE - ÓLEO]
+  - sheets: COMBOIO
+
+[ZIGcf,1]
+  - fun??o: 7
+  - fun??o: Enviar resposta CF
+  - sheets: COLHEDORA, ZIGcf,1
+
+[ZIGcf,1 - Enviar resposta CF]
+  - sheets: ZIGcf,1
+
+[ZIGcf,2]
+  - fun??o: 7
+  - fun??o: Enviar resposta CF
+  - sheets: TRANSBORDO, ZIGcf,2,
+
+[ZIGcf,2 - Enviar resposta CF]
+  - sheets: ZIGcf,2,
+
+[ZIGCL]
+  - fun??o: 5
+  - fun??o: CLEANER: aviso caminhao saindo
+  - sheets: CAMINHAO, TRANSBORDO, ZIGCL, ZIGCL CA
+
+[ZIGCL: Envia para Cleaner despois de passar de F para D]
+  - sheets: ZIGCL, ZIGCL CA
+
+[ZIGFC]
+  - fun??o: 5
+  - fun??o: Solicitar informação sobre o ponto de carregamento
+  - fun??o: ZB - Fertirrigação Ponto Carregamento
+  - sheets: CAMINHAO, TPL, ZIGFC, ZIGFC CA
+
+[ZIGFC - Solicitar informação sobre o ponto de carregamento]
+  - sheets: ZIGFC CA
+
+[ZIGFC - ZB Fertirrigação Ponto Carregamento]
+  - sheets: ZIGFC
+
+[ZIGMB]
+  - fun??o: 5
+  - fun??o: Enviar dados de MotoBomba
+  - sheets: TPL, ZIGMB
+
+[ZIGMB - Enviar dados de MotoBomba]
+  - sheets: ZIGMB
+
+[ZIGOF]
+  - fun??o: 5
+  - fun??o: Enviar o estado de FUT
+  - sheets: COLHEDORA, ZIGOF
+
+[ZIGOF - Enviar o estado de FUT]
+  - sheets: ZIGOF
+
+[ZIGOK]
+  - fun??o: 5
+  - fun??o: Enviar OK pelo ZB sobre óleo
+  - sheets: COMBOIO, ZIGOK
+
+[ZIGOK - Enviar OK pelo ZB sobre óleo]
+  - sheets: ZIGOK
+
+[ZIGPV,0]
+  - fun??o: 7
+  - fun??o: ZB - Pareamento do Pivo Master
+  - sheets: TPL, ZIGPV,0
+
+[ZIGPV,0 - Pareamento do Pivo Master]
+  - sheets: ZIGPV,0
+
+[ZIGPV,1]
+  - fun??o: 7
+  - fun??o: ZB - Informações do Pivo
+  - sheets: TPL, ZIGPV,1
+
+[ZIGPV,1 - Informações do Pivo]
+  - sheets: ZIGPV,1
+
+[ZIGr0]
+  - fun??o: 5
+  - fun??o: Fazer ZIG20 Plantio
+  - sheets: TRANSBORDO, ZIGr0
+
+[ZIGr0 - Fazer ZIG20 - CDC Plantio]
+  - sheets: ZIGr0
+
+[ZIGr1]
+  - fun??o: 5
+  - fun??o: Fazer ZIGr1 Plantio (2 transbordos)
+  - sheets: TRANSBORDO, ZIGr1
+
+[ZIGr1 - Fazer ZIGr1 - CDC Plantio (2 transbordos)]
+  - sheets: ZIGr1
+
+[ZIGr3]
+  - fun??o: 5
+  - fun??o: Fazer ZIGr3 Plantio (2 transbordos)
+  - sheets: TRANSBORDO, ZIGr3
+
+[ZIGr3 - Fazer ZIGr3 - CDC Plantio (2 transbordos)]
+  - sheets: ZIGr3
+
+[ZIGr4]
+  - fun??o: 5
+  - fun??o: Fazer ZIG24 Plantio
+  - sheets: TRANSBORDO, ZIGr4
+
+[ZIGr4 - Fazer ZIG24 - CDC Plantio]
+  - sheets: ZIGr4
+
+[ZIGr5]
+  - fun??o: 5
+  - fun??o: Fazer ZIGr5 Plantio (3 transbordos)
+  - sheets: TRANSBORDO, ZIGr5
+
+[ZIGr5 - Fazer ZIGr5 - CDC Plantio (3 transbordos)]
+  - sheets: ZIGr5
+
+[ZIGr6]
+  - fun??o: 5
+  - fun??o: Fazer ZIGr6 Plantio (3 transbordos)
+  - sheets: TRANSBORDO, ZIGr6
+
+[ZIGr6 - Fazer ZIGr6 - CDC Plantio (3 transbordos)]
+  - sheets: ZIGr6
+
+[ZIGVE]
+  - fun??o: 5
+  - fun??o: Enviar o status de fertirrigação
+  - sheets: TPL, ZIGVE
+
+[ZIGVE - Enviar o status de fertirrigação]
+  - sheets: ZIGVE
+
+[ZIGVF]
+  - fun??o: 5
+  - fun??o: Enviar o ID de fertirrigação
+  - sheets: TPL, ZIGVF
+
+[ZIGVF - Enviar o ID de fertirrigação]
+  - sheets: ZIGVF
+
+[ZIL01]
+  - fun??o: 5
+  - fun??o: Enviar "Apontar as configurações de Líder"
+  - sheets: ZIL'S, ZIL01
+
+[ZIL01 - Enviar "Apontar as configurações de Líder"]
+  - sheets: ZIL01
+
+[ZIL02]
+  - fun??o: 5
+  - fun??o: Enviar mensagem de Líder
+  - sheets: ZIL'S, ZIL02
+
+[ZIL02 - Enviar mensagem de Líder]
+  - sheets: ZIL02
+
+[ZIL03]
+  - fun??o: 5
+  - fun??o: Atualizar Líder
+  - sheets: ZIL'S, ZIL03
+
+[ZIL03 - Atualizar Líder]
+  - sheets: ZIL03
+
+[ZIL04]
+  - fun??o: 5
+  - fun??o: Enviar dados de vizinhos
+  - sheets: ZIL'S, ZIL04
+
+[ZIL04 - Enviar vizinhos]
+  - sheets: ZIL04
+
+[ZIL05]
+  - fun??o: 5
+  - fun??o: Atualizar Líder Geral
+  - sheets: ZIL'S, ZIL05
+
+[ZIL05 - Atualizar Líder Geral]
+  - sheets: ZIL05
+
+[ZIL06]
+  - fun??o: 5
+  - fun??o: Enviar OS de líder entre líderes
+  - sheets: ZIL'S, ZIL06
+
+[ZIL06 - Enviar OS de líder entre líderes]
+  - sheets: ZIL06
+
+[ZIL10]
+  - fun??o: 5
+  - sheets: ZIL10
+
+[ZIL10 - Enviar "Monitoramento Líder"]
+  - sheets: ZIL11
+
+[ZIL10 - Enviar "Sincroniza Líder"]
+  - sheets: ZIL10
+
+[ZIL10/ ZIL00 (TPL, COLHEDORA, TRANSBORDO)]
+  - sheets: ZIL10
+
+[ZIL10/ZIL00]
+  - fun??o: Enviar "Sincroniza Líder"
+  - sheets: ZIL'S
+
+[ZIL11]
+  - fun??o: 5
+  - fun??o: Enviar "Monitoramento Líder"
+  - sheets: ZIL'S, ZIL11
+
+[ZIL11 (COLHEDORA)]
+  - sheets: ZIL11
+
+[ZIL11 (TPL)]
+  - sheets: ZIL11
+
+[ZIL11 (TRANSBORDO)]
+  - sheets: ZIL11
+
+[ZIL11 - Enviar "Monitoramento Líder"]
+  - sheets: ZIL11
+
+[ZIL12]
+  - fun??o: 5
+  - fun??o: Enviar dados do vizinho
+  - sheets: ZIL'S, ZIL12
+
+[ZIL12 - Enviar dados do vizinho]
+  - sheets: ZIL12
+
+[ZIL13]
+  - fun??o: 5
+  - fun??o: Enviar "ALICE - Líder"
+  - sheets: ZIL'S, ZIL13
+
+[ZIL13 (COLHEDORA, TRANSBORDO)]
+  - sheets: ZIL13
+
+[ZIL13 (TPL)]
+  - sheets: ZIL13
+
+[ZIL13 - Enviar "ALICE - Líder"]
+  - sheets: ZIL13
+
+[ZIL14]
+  - fun??o: 5
+  - fun??o: Enviar "Alarme SGPA - Líder"
+  - sheets: ZIL'S, ZIL14
+
+[ZIL14 (TPL, COLHEDORA, TRANSBORDO)]
+  - sheets: ZIL14
+
+[ZIL14 - Enviar "Alarmes SGPA - Líder"]
+  - sheets: ZIL14
+
+[ZIL15]
+  - fun??o: 5
+  - fun??o: Sincronizar os dados do vizinho
+  - sheets: ZIL'S, ZIL15
+
+[ZIL15 (TPL)]
+  - sheets: ZIL15
+
+[ZIL15 (TRANSBORDO)]
+  - sheets: ZIL15
+
+[ZIL15 - Enviar "Ciclo - Líder"]
+  - sheets: ZIL15
+
+[ZIL15 - Sincronizar os dados do vizinho]
+  - sheets: ZIL15
+
+[ZIL15,FROTA,1,FROTASINC,,cs]
+  - sheets: ZIL15
+
+[ZIL16]
+  - fun??o: 5
+  - fun??o: Responder a sincronização do vizinho
+  - sheets: ZIL'S, ZIL16
+
+[ZIL16 (TPL)]
+  - sheets: ZIL16
+
+[ZIL16 - Responder a sincronização do vizinho]
+  - sheets: ZIL16
+
+[ZIL17]
+  - fun??o: 5
+  - fun??o: Enviar "Mensagem - Líder"
+  - sheets: ZIL'S, ZIL17
+
+[ZIL17 (TPL, COLHEDORA, TRANSBORDO)]
+  - sheets: ZIL17
+
+[ZIL17 - Enviar "Mensagem - Líder"]
+  - sheets: ZIL17
+
+[ZIP10]
+  - fun??o: 5
+  - fun??o: Enviar ZB efetivo Palha
+  - sheets: LÍDER, TPL, ZIP10, ZIP1O LI
+
+[ZIP10 - Enviar ZB efetivo Palha]
+  - sheets: ZIP10, ZIP1O LI
+
+[ZIP14]
+  - fun??o: 5
+  - fun??o: Chamar transbordo
+  - sheets: TPL, ZIP14
+
+[ZIP14 - Chamar transbordo]
+  - sheets: ZIP14
+
+[ZIP16]
+  - fun??o: 5
+  - fun??o: Enviar aceitação de transbordo
+  - sheets: TPL, ZIP16
+
+[ZIP16 - Enviar aceitação de transbordo]
+  - sheets: ZIP16
+
+[ZIT12]
+  - fun??o: Enviar ZB Basculhando Colheitadeira - Transbordo (tipoefetivo = 32)
+  - sheets: TPL, ZIT12
+
+[ZIT12 - Enviar ZB Basculhando Colheitadeira - Transbordo (tipoefetivo = 32)]
+  - sheets: ZIT12
+
+[ZIV22]
+  - fun??o: Enviar ZB efetivo Madeira - CCTVINHACA
+  - sheets: TPL
+
